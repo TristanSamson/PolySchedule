@@ -611,10 +611,11 @@ body.ps-modern-active .ps-classic-floating-btn {
 }
 
 /* Day Column Container */
+/* Height is set inline: the number of hour rows depends on the periods found on
+   the page, which varies from one student's schedule to the next. */
 .ps-day-column {
   position: relative;
   border-right: 1px solid #cbd5e1;
-  height: calc(12 * var(--poly-slot-height));
   box-sizing: border-box;
 }
 
