@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolySchedule</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-brand">
+        <div class="header-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">PolySchedule</h1>
+          <p class="brand-sub">Polytechnique Montréal</p>
+        </div>
+      </div>
+      <span class="version-tag">v1.0</span>
+    </header>
+
+    <!-- Quick Status -->
+    <section class="status-card">
+      <div class="status-header">
+        <span class="status-dot"></span>
+        <span class="status-text" id="semester-text">Extension active</span>
+      </div>
+      <div class="week-indicator" id="week-indicator">
+        Transformation d'horaire moderne activée
+      </div>
+    </section>
+
+    <!-- Quick Settings & Controls -->
+    <section class="controls-section">
+      <h2 class="section-title">Paramètres</h2>
+
+      <div class="control-row">
+        <div class="control-label">
+          <span class="icon">✨</span>
+          <span>Vue moderne de l'horaire</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-modern-view" checked>
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="links-section">
+      <h2 class="section-title">Liens utiles</h2>
+      <div class="links-grid">
+        <a href="https://dossieretudiant.polymtl.ca/WebEtudiant7/PresentationHorairePersServlet" target="_blank" class="link-card">
+          <span class="link-icon">🗓️</span>
+          <span>Mon Horaire</span>
+        </a>
+        <a href="https://dossieretudiant.polymtl.ca/" target="_blank" class="link-card">
+          <span class="link-icon">🎓</span>
+          <span>Dossier Étudiant</span>
+        </a>
+        <a href="https://moodle.polymtl.ca/" target="_blank" class="link-card">
+          <span class="link-icon">📚</span>
+          <span>Moodle Poly</span>
+        </a>
+        <a href="https://www.polymtl.ca/bottin/" target="_blank" class="link-card">
+          <span class="link-icon">🔍</span>
+          <span>Bottin Poly</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <span>Fait pour les étudiants de Polytechnique Montréal ❤️</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

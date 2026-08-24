@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<!-- Inclusion de header.template  - debut -->
+<html lang="en" class=" iyimkik idc0_350"><head>
+<title>Dossier étudiant - Polytechnique Montréal</title>
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- Basic Page Needs
+  ================================================== -->
+<meta name="description" content="">
+<meta name="author" content="">
+<!-- Mobile Specific Metas
+  ================================================== -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<!-- CSS
+  ================================================== -->
+<link rel="stylesheet" href="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/base_tyT9.css">
+<link rel="stylesheet" href="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/skeleton_tyT9.css">
+<link rel="stylesheet" href="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/layout_tyT9.css">
+<link rel="stylesheet" href="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/de_base_tyT9.css">
+<link rel="stylesheet" href="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/jquery-ui.min_tyT9.css">
+<!--[if lt IE 9]>
+		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+<!-- Favicons
+	================================================== -->
+<link rel="shortcut icon" href="https://dossieretudiant.polymtl.ca/WebEtudiant7/images/favicon.ico">
+<link rel="apple-touch-icon" href="https://dossieretudiant.polymtl.ca/WebEtudiant7/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="72x72" href="https://dossieretudiant.polymtl.ca/WebEtudiant7/images/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="114x114" href="https://dossieretudiant.polymtl.ca/WebEtudiant7/images/apple-touch-icon-114x114.png">
+<script language="javascript">
+function initialiser() {}
+function retour(form) {
+	form.action='/WebEtudiant7/RetourServlet';
+    form.submit(form);
+}
+</script>
+<style type="text/css">
+.notice {
+	color:#FF0000;
+	font-weight:bold
+}
+.lienFormation {
+	font-weight:bold
+}
+.conflitSeparator {
+	height:10px;	
+}
+</style>
+<style type="text/css">
+.wrapperPourListeCoursActuels div.tableListeCoursActuels {
+	margin-top:0;
+	margin-bottom:0!important;
+	padding-top:5px;
+	padding-bottom:5px;
+	border-top:1px solid #DEDEDE!important;
+}
+.wrapperPourListeCoursActuels div.tableListeCoursActuels:first-child {
+	border-top:none!important;
+}
+.wrapperPourListeCoursActuels div.tableListeCoursActuels label {
+	display:none;
+}
+.wrapperPourListeCoursActuels div.tableListeCoursActuels:first-child label {
+	display:inline;
+}
+.wrapperPourListeCoursActuels div.tableListeCoursActuels:last-child {
+	margin-bottom:20px!important;
+}
+div.tableListeCoursActuels input {
+	width:100%
+}
+#totalCredit {
+	text-align:right
+}
+.inputEmulator {
+	margin-bottom:0;
+}
+@media only screen and (max-width: 767px) {
+.wrapperPourListeCoursActuels div.tableListeCoursActuels {
+	padding-top:15px;
+	margin-bottom:0!important;
+}
+
+.wrapperPourListeCoursActuels div.tableListeCoursActuels:first-child {
+	display:none;
+}
+
+.wrapperPourListeCoursActuels div.tableListeCoursActuels div.columns[class~="pourFlip"]:first-child label{
+	display:inline;
+	text-transform:uppercase;
+}
+
+.heure {
+	font-weight:bold;
+}
+
+#totalCredit {
+	text-align:left
+}
+
+.inputEmulator {
+	margin-bottom:10px;
+	min-height:0;
+}
+
+.camoufler, .camoufler + div{
+	display:none!important;
+}
+
+.wrapperPourListeCoursActuels div.tableListeCoursActuels div.columns[class~="pourFlip"]:first-child {
+	display:inline!important;
+}
+.wrapperPourListeCoursActuels div.tableListeCoursActuels div.columns[class~="camoufler"]:first-child div.heure {
+	display:none;
+}
+}
+</style>
+<style type="text/css">
+.wrapperPourListeCoursResume div.tableListeCoursActuels {margin-top:0;	margin-bottom:0!important; padding-top:5px; padding-bottom:5px;	border-top:1px solid #DEDEDE!important;}
+.wrapperPourListeCoursResume div.tableListeCoursActuels:first-child {border-top:none!important;}
+.wrapperPourListeCoursResume div.tableListeCoursActuels label {display:none;}
+.wrapperPourListeCoursResume div.tableListeCoursActuels:first-child label {display:inline;}
+.wrapperPourListeCoursResume div.tableListeCoursActuels:last-child {margin-bottom:20px!important;}
+@media only screen and (max-width: 767px) {
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:first-child label {display:none;}
+	.wrapperPourListeCoursResume div.tableListeCoursActuels {padding-top:15px; margin-bottom:0!important;}
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:first-child {padding-top:0}
+	.wrapperPourListeCoursResume div.tableListeCoursActuels label{display:inline;}	
+	.wrapperPourListeCoursResume div.tableListeCoursActuels label {display:none;}	
+	
+	.wrapperPourListeCoursResume div.tableListeCoursActuels div.columns:nth-child(3) label,
+	.wrapperPourListeCoursResume div.tableListeCoursActuels div.columns:nth-child(4) label,
+	.wrapperPourListeCoursResume div.tableListeCoursActuels div.columns:nth-child(5) label {display:inline;}
+	.wrapperPourListeCoursResume div.tableListeCoursActuels	div.columns:first-child div.inputEmulator{font-weight:bold;	margin-bottom:0!important;}
+	
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:last-child label {display:none!important;}
+	
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:last-child div.columns:nth-child(1),
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:last-child div.columns:nth-child(2),
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:last-child div.columns:nth-child(3) {display:none;}
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:last-child div.columns:nth-child(4) {font-weight:bold}
+	.wrapperPourListeCoursResume div.tableListeCoursActuels:last-child div.columns:nth-child(4)	div.inputEmulator{margin-bottom:0}
+}
+</style>
+<script src="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/jquery.min_tyT9.js"></script>
+<script src="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/jquery.min_002_tyT9.js"></script>
+<script src="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/media.match.min_tyT9.js"></script>
+<script src="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/enquire.min_tyT9.js"></script>
+<script language="javascript">
+$(document).ready(function() {
+	enquire.register("screen and (max-width: 767px)", {
+		match : function() {
+			flipDiv("petit");
+		},  
+		unmatch : function() {
+			$( "div" ).remove(".pourFlip");
+			flipDiv("grand");
+		}
+	});
+});
+
+/*Fonction basée sur flipTable : http://stackoverflow.com/questions/6297591/how-to-invert-the-rows-and-columns-of-an-html-table*/
+function flipDiv(mode) {
+	$("div.wrapperPourListeCoursActuels").each(function() {
+		var $this = $(this);
+		var newrows = [];
+		$this.find("div.row").each(function(){
+			var i = 0;
+			heure = $(this).children().eq(0).children().eq(1).text();
+
+			$(this).find("div.columns").each(function(){
+				i++;
+				if(newrows[i] === undefined) { newrows[i] = $("<div class=\"row replace-bottom tableListeCoursActuels\"></div>"); }
+
+				if(mode == "petit") { 
+					journee = $(this).children().eq(0).text();
+					/*16 équivaut à la longueur du texte d'une case horaire contenant seulement le nom de la journée sans cours.*/
+					if($(this).children().text().length > 16) { newrows[i].append($("<div class=\"two columns pourFlip\"><label>" + journee + "</label><div class=\"heure\">" + heure + "</div></div>")); }
+					else { newrows[i].append($("<div class=\"two columns pourFlip camoufler\"><label>" + journee + "</label><div class=\"heure\">" + heure + "</div></div>")); }
+				}
+				
+				newrows[i].append($(this));				
+			});
+		});
+		$this.find("div.row").remove();
+		
+		$.each(newrows, function(){	$this.append(this);	});
+	});
+	
+	return false;
+}
+</script>
+<!-- Inclusion de header_sub.template  - debut -->
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyzbi.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2) format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2) format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2) format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2) format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2) format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-208E, U+2090-209C, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2) format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AD, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F7FF, U+1F800-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FA89, U+1FA8F-1FAC6, U+1FACE-1FADC, U+1FADF-1FAE9, U+1FAF0-1FAF8, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style></head>
+<body onload="initialiser();" class="vsc-initialized"><span id="warning-container"><i data-reactroot=""></i></span>
+<div id="bordureEntete"></div>
+<div id="wrapper">
+  <div id="filetEntete"></div>
+  <div class="container">
+    <div class="sixteen columns" id="headerDiv"> 
+    	<img src="Dossier%20%C3%A9tudiant%20-%20Polytechnique%20Montr%C3%A9al_files/PolyGaucheLogo_tyT9.png" alt="Logo Polytechnique Montréal" id="logoPolyEntete">
+		<h1 class="titreEntete">DOSSIER ÉTUDIANT</h1>
+    </div>
+<!-- Inclusion de header_sub.template  - fin -->
+	<div class="row">
+    	<div class="sixteen columns"> 
+            <span class="lienEntete">
+                [<a href="https://www.polymtl.ca/aide-dossier-etudiant/" target="_blank">AIDE</a>]&nbsp;
+                [<a href="https://dossieretudiant.polymtl.ca/WebEtudiant7/SortieServlet">Déconnexion</a>]
+            </span>
+            <h2 class="titre">Horaire Personnel</h2>
+		</div>
+		<!-- rangée pour le sous-titre. Je n'utilise pas volotairement un autre div.row 
+        <div class="eight columns colSoustitreGauche"> 
+        	<h2 class="sousTitre"></h2>
+		</div>
+		-->
+        <div class="eight columns colSoustitreDroite"> 
+        	<h2 class="sousTitre">Trimestre: automne 2026 </h2>
+		</div>
+	</div>
+    
+    <form method="post" action="/WebEtudiant7/AfficheTemplateServlet">
+    
+    <div class="row">
+    	<div class="sixteen columns">
+			<p class="noteEncadree">Pour protéger la confidentialité de votre dossier, vous devez vous déconnecter lorsque vous aurez terminé votre   consultation.</p>
+			
+		</div>
+    </div>
+    
+    <hr>
+
+	
+	<div class="row">
+		<div class="sixteen columns">
+            <h3>Liste des cours et des groupes</h3>
+   	  	</div>
+	</div>
+
+	<!-- <div class="wrapperPourListeCoursResume"> -->
+	    <div class="eight columns colSoustitreGauche"> <h2 class="sousTitre">Baccalauréat en ingénierie - Génie logiciel</h2></div><br><div class="wrapperPourListeCoursResume"><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Sigle</label><div class="inputEmulator">INF8175</div></div><div class="six columns"><label>Intitulé</label><div class="inputEmulator">IA: METHODES ET ALGORITHMES<br>Julien Arès<br>Gaël Simon Reynal</div></div><div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">02</div></div><div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">01</div></div><div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div></div>
+<div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Sigle</label><div class="inputEmulator">INF8480</div></div><div class="six columns"><label>Intitulé</label><div class="inputEmulator">SYST. REPARTIS ET INFONUAGIQUE<br>Alejandro Quintero<br>Doaa Fettah</div></div><div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div><div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">02</div></div><div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div></div>
+<div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Sigle</label><div class="inputEmulator">LOG3000</div></div><div class="six columns"><label>Intitulé</label><div class="inputEmulator">PROCESSUS DU GENIE LOGICIEL<br>Dany Généreux<br>Chaima Amiri</div></div><div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">02</div></div><div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">02</div></div><div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div></div>
+<div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Sigle</label><div class="inputEmulator">LOG3005</div></div><div class="six columns"><label>Intitulé</label><div class="inputEmulator">COMMUNICATION ECRITE ET ORALE<br>Sylvie Hertrich</div></div><div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div><div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator"></div></div><div class="two columns"><label>Crédits</label><div class="inputEmulator">1.0</div></div></div>
+<div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Sigle</label><div class="inputEmulator">LOG3210</div></div><div class="six columns"><label>Intitulé</label><div class="inputEmulator">ELEM. DE LANGAGES ET COMPIL.<br>Raphaël Tremblay</div></div><div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div><div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">01</div></div><div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div></div>
+<div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Sigle</label><div class="inputEmulator">LOG3900</div></div><div class="six columns"><label>Intitulé</label><div class="inputEmulator">PROJET D'EVOL. D'UN LOGICIEL<br>Nikolay Radoev<br>Kais Fallouh<br>Fedwin Chatelier</div></div><div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div><div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">01</div></div><div class="two columns"><label>Crédits</label><div class="inputEmulator">4.0</div></div></div>
+<div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Sigle</label><div class="inputEmulator">&nbsp;</div></div><div class="six columns"><label>Intitulé</label><div class="inputEmulator">&nbsp;</div></div><div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">&nbsp;</div></div><div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">Total des crédits:</div></div><div class="two columns"><label>Crédits</label><div class="inputEmulator">17.0</div></div></div>
+</div>
+    <!-- </div> -->
+    
+    <!--
+	<div class="wrapperPourListeCoursActuels">
+    	<div class="row replace-bottom tableListeCoursActuels">
+        	<div class="two columns">
+                <label>Sigle</label>
+                <div class="inputEmulator">MEC1420</div>
+            </div>
+            <div class="six columns">
+            	<label>Intitul&eacute;</label>
+                <div class="inputEmulator">RESISTANCE DES MATERIAUX I <br>
+            Magali Marcheschi</div>
+            </div>
+            <div class="three columns">
+                <label>Groupe  th&eacute;orique</label>
+                <div class="inputEmulator">03&#160;</div>
+            </div>
+            <div class="three columns">
+                <label>Groupe laboratoire</label>
+                <div class="inputEmulator">03&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Cr&eacute;dits</label>
+                <div class="inputEmulator">03</div>
+            </div>
+        </div>
+        
+        <div class="row replace-bottom tableListeCoursActuels">
+        	<div class="two columns">
+                <label>Sigle</label>
+                <div class="inputEmulator">MEC1510</div>
+            </div>
+            <div class="six columns">
+            	<label>Intitul&eacute;</label>
+                <div class="inputEmulator">MODEL. SYSTEMES MECANIQUES <br>
+            Jonathan Daniel-Rivest</div>
+            </div>
+            <div class="three columns">
+                <label>Groupe  th&eacute;orique</label>
+                <div class="inputEmulator">01&#160;</div>
+            </div>
+            <div class="three columns">
+                <label>Groupe laboratoire</label>
+                <div class="inputEmulator">01&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Cr&eacute;dits</label>
+                <div class="inputEmulator">03</div>
+            </div>
+        </div>
+        
+        <div class="row replace-bottom tableListeCoursActuels">
+        	<div class="two columns">
+                <label>Sigle</label>
+                <div class="inputEmulator">MEC3000A</div>
+            </div>
+            <div class="six columns">
+            	<label>Intitul&eacute;</label>
+                <div class="inputEmulator">ATELIER EN CEO <br>
+            Dominique Chassé</div>
+            </div>
+            <div class="three columns">
+                <label>Groupe  th&eacute;orique</label>
+                <div class="inputEmulator">01&#160;</div>
+            </div>
+            <div class="three columns">
+                <label>Groupe laboratoire</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Cr&eacute;dits</label>
+                <div class="inputEmulator">00</div>
+            </div>
+        </div>
+
+        <div class="row replace-bottom tableListeCoursActuels">
+        	<div class="fourteen columns" id="totalCredit">
+            	<label class="toujoursVisible">Total des crédits :</label>
+            </div>
+            <div class="two columns">                
+                <div class="inputEmulator">13</div>
+            </div>
+        </div>
+	</div>
+    -->
+    
+    
+    <div class="row">
+		<div class="sixteen columns">
+            <h3>Horaire Détaillé </h3>
+   	  	</div>
+	</div>
+    
+    <div class="wrapperPourListeCoursActuels">
+		<div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">08h30</div></div><div class="two columns"><label>Lundi</label><font color="#FF0000"><div class="inputEmulator">LOG3900 (01) L-4812</div><div class="conflitSeparator"></div><div class="inputEmulator">INF8480 (01) M-1410</div><div class="conflitSeparator"></div></font></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">LOG3000 (02) L-4708<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">09h30</div></div><div class="two columns"><label>Lundi</label><font color="#FF0000"><div class="inputEmulator">LOG3900 (01) L-4812</div><div class="conflitSeparator"></div><div class="inputEmulator">INF8480 (01) M-1410</div><div class="conflitSeparator"></div></font></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">LOG3000 (02) L-4708<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">10h30</div></div><div class="two columns"><label>Lundi</label><font color="#FF0000"><div class="inputEmulator">INF8480 (01) M-1410</div><div class="conflitSeparator"></div><div class="inputEmulator">LOG3900 (01) L-4812<br>Lab. Hebdo. </div><div class="conflitSeparator"></div></font></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">LOG3000 (02) L-4708<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">11h30</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">LOG3900 (01) L-4812<br>Lab. Hebdo. </div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">INF8175 (01) L-4714<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">LOG3210 (01) L-4712<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">12h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">INF8175 (01) L-4714<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">LOG3210 (01) L-4712<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">13h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">LOG3900 (01) L-4812<br>Lab. Hebdo. </div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">INF8175 (01) L-4714<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8175 (02) L-1720</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">LOG3210 (01) L-4712<br>Lab. 2 sem. (B1) </div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">14h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">LOG3900 (01) L-4812<br>Lab. Hebdo. </div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">LOG3000 (02) DISTANCE03</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG3210 (01) B-415</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8175 (02) L-1720</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">15h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">LOG3900 (01) L-4812<br>Lab. Hebdo. </div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">LOG3000 (02) DISTANCE03</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG3210 (01) B-415</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8175 (02) L-1720</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">16h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">LOG3900 (01) L-4812<br>Lab. Hebdo. </div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">LOG3000 (02) DISTANCE03</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG3210 (01) B-415</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">17h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8480 (02) DISTANCE07<br>Lab. 2 sem. (B2) </div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">LOG3005 (01) INTERNET</div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">18h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8480 (02) DISTANCE07<br>Lab. 2 sem. (B2) </div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div><div class="row replace-bottom tableListeCoursActuels"><div class="two columns"><label>Période</label><div class="inputEmulator">19h45</div></div><div class="two columns"><label>Lundi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mardi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Mercredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8480 (02) DISTANCE07<br>Lab. 2 sem. (B2) </div></div><div class="two columns"><label>Vendredi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Samedi</label><div class="inputEmulator">&nbsp;</div></div><div class="two columns"><label>Dimanche</label><div class="inputEmulator">&nbsp;</div></div></div>
+    </div>
+    
+    
+    <!--
+    <div class="wrapperPourListeCoursActuels">
+    	<div class="row replace-bottom tableListeCoursActuels">
+        	<div class="two columns">
+                <label>P&eacute;riode</label>
+                <div class="inputEmulator">08h30</div>
+            </div>
+            <div class="two columns">
+            	<label>Lundi</label>
+                <div class="inputEmulator">MTH1102    (06) B-543 <br>
+            Lab. Hebdo.&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mardi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mercredi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Jeudi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Vendredi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            
+            <div class="two columns">
+                <label>Samedi</label>
+                <div class="inputEmulator">MEC1510    (01) M-2002    &#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Dimanche</label>
+                <div class="inputEmulator">MEC1510    (01) M-2002    &#160;</div>
+            </div>
+        </div>
+        
+        <div class="row replace-bottom tableListeCoursActuels">
+        	<div class="two columns">
+                <label>P&eacute;riode</label>
+                <div class="inputEmulator">09h30</div>
+            </div>
+            <div class="two columns">
+            	<label>Lundi</label>
+                <div class="inputEmulator">MTH1102    (06) B-543 <br>
+            Lab. Hebdo.&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mardi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mercredi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Jeudi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Vendredi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+        </div>
+    
+    	<div class="row replace-bottom tableListeCoursActuels">
+        	<div class="two columns">
+                <label>P&eacute;riode</label>
+                <div class="inputEmulator">10h30</div>
+            </div>
+            <div class="two columns">
+            	<label>Lundi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mardi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mercredi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Jeudi</label>
+                <div class="inputEmulator">&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Vendredi</label>
+                <div class="inputEmulator">MEC1420    (03) M-1420    &#160;</div>
+            </div>
+        </div>
+        
+   		<div class="row replace-bottom tableListeCoursActuels">
+        	<div class="two columns">
+                <label>P&eacute;riode</label>
+                <div class="inputEmulator">15h45&#160;</div>
+            </div>
+            <div class="two columns">
+            	<label>Lundi</label>
+                <div class="inputEmulator">MEC1510    (01) L-6657 <br>
+            Lab. Hebdo.&#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mardi</label>
+                <div class="inputEmulator">MEC1420    (03) M-1410    &#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Mercredi</label>
+                <div class="inputEmulator">MTH1006    (07) B-405     &#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Jeudi</label>
+                <div class="inputEmulator">MEC1510    (01) M-2002    &#160;</div>
+            </div>
+            <div class="two columns">
+                <label>Vendredi</label>
+                <div class="inputEmulator">MTH1006    (07) B-543 <br>
+            Lab. Hebdo.&#160;</div>
+            </div>
+        </div>            
+    </div>
+    -->
+    
+    <hr>
+    
+	<div class="row">
+		<div class="sixteen columns">
+            
+   	  	</div>
+	</div>
+    
+    <div class="row">
+		<div class="sixteen columns">
+            		<a href="https://dossieretudiant.polymtl.ca/WebEtudiant7/ValidationServlet">Retour à l'accueil</a>
+   	  	</div>
+	</div>
+    
+    <input type="hidden" name="matricule" value="2264049">
+    <input type="hidden" name="choixProgramme" value="">
+    <input type="hidden" name="dateDebutTrimestre" value="">
+    <input type="hidden" name="choixProgrammeDates" value="">
+    <input type="hidden" name="token" value="">
+    <input type="hidden" name="trimestreActuel" value="20263">
+    <input type="hidden" name="dateFinTrimestre" value="">
+    <input type="hidden" name="choixProgrammeModif" value="">
+    <input type="hidden" name="choixTrimestre" value="20263">
+    <input type="hidden" name="messagePasOK" value="">
+    <input type="hidden" name="trimestreProp" value="">
+    <input type="hidden" name="trimestreModif" value="">
+    <input type="hidden" name="nbreProg" value="">
+    <input type="hidden" name="conflits10" value="">
+    <input type="hidden" name="conflits11" value="">
+    <input type="hidden" name="conflits12" value="">
+    <input type="hidden" name="conflits13" value="">
+    <input type="hidden" name="conflits14" value="">
+    <input type="hidden" name="conflits15" value="">
+    <input type="hidden" name="conflits16" value="">
+    <input type="hidden" name="conflits17" value="">
+    <input type="hidden" name="conflits18" value="">
+    <input type="hidden" name="conflits19" value="">
+    <input type="hidden" name="conflits20" value="">
+    <input type="hidden" name="conflits21" value="">
+    <input type="hidden" name="conflits22" value="">
+    <input type="hidden" name="conflits23" value="">
+    <input type="hidden" name="conflits24" value="">
+    <input type="hidden" name="conflits25" value="">
+    <input type="hidden" name="conflits26" value="">
+    <input type="hidden" name="conflits27" value="">
+    <input type="hidden" name="conflits28" value="">
+    <input type="hidden" name="conflits29" value="">
+    <input type="hidden" name="conflits30" value="">
+    <input type="hidden" name="conflits31" value="">
+    <input type="hidden" name="conflits32" value="">
+    <input type="hidden" name="conflits33" value="">
+    <input type="hidden" name="conflits34" value="">
+    <input type="hidden" name="conflits35" value="">
+    <input type="hidden" name="conflits36" value="">
+    <input type="hidden" name="conflits37" value="">
+    <input type="hidden" name="conflits38" value="">
+    <input type="hidden" name="conflits39" value="">
+    <input type="hidden" name="conflits40" value="">
+    <input type="hidden" name="conflits41" value="">
+    <input type="hidden" name="conflits42" value="">
+    <input type="hidden" name="conflits43" value="">
+    <input type="hidden" name="conflits44" value="">
+    <input type="hidden" name="conflits45" value="">
+    <input type="hidden" name="conflits46" value="">
+    <input type="hidden" name="conflits47" value="">
+    <input type="hidden" name="conflits48" value="">
+    <input type="hidden" name="conflits49" value="">
+    <input type="hidden" name="conflits50" value="">
+    <input type="hidden" name="conflits51" value="">
+    <input type="hidden" name="conflits52" value="">
+    <input type="hidden" name="conflits53" value="">
+    <input type="hidden" name="conflits54" value="">
+    <input type="hidden" name="conflits55" value="">
+    <input type="hidden" name="conflits56" value="">
+    <input type="hidden" name="conflits57" value="">
+    <input type="hidden" name="conflits58" value="">
+    <input type="hidden" name="conflits59" value="">
+    <input type="hidden" name="conflits60" value="">
+    <input type="hidden" name="conflits61" value="">
+    <input type="hidden" name="conflits62" value="">
+    <input type="hidden" name="conflits63" value="">
+    <input type="hidden" name="conflits64" value="">
+    <input type="hidden" name="conflits65" value="">
+    <input type="hidden" name="conflits66" value="">
+    <input type="hidden" name="conflits67" value="">
+    <input type="hidden" name="conflits68" value="">
+    <input type="hidden" name="conflits69" value="">
+    <input type="hidden" name="conflits70" value="">
+    <input type="hidden" name="conflits71" value="">
+    <input type="hidden" name="conflits72" value="">
+    <input type="hidden" name="conflits73" value="">
+    <input type="hidden" name="conflits74" value="">
+    <input type="hidden" name="conflits75" value="">
+    <input type="hidden" name="conflits76" value="">
+    <input type="hidden" name="conflits77" value="">
+    <input type="hidden" name="conflits78" value="">
+    <input type="hidden" name="conflits79" value="">
+    <input type="hidden" name="conflits80" value="">
+    <input type="hidden" name="conflits81" value="">
+    <input type="hidden" name="conflits82" value="">
+    <input type="hidden" name="conflits83" value="">
+    <input type="hidden" name="conflits84" value="">
+    <input type="hidden" name="conflits85" value="">
+    <input type="hidden" name="conflits86" value="">
+    <input type="hidden" name="conflits87" value="">
+    <input type="hidden" name="conflits88" value="">
+    <input type="hidden" name="conflits89" value="">
+    <input type="hidden" name="conflits90" value="">
+    <input type="hidden" name="conflits91" value="">
+    <input type="hidden" name="conflits92" value="">
+    <input type="hidden" name="conflits93" value="">
+    <input type="hidden" name="conflits94" value="">
+    <input type="hidden" name="conflits95" value="">
+    <input type="hidden" name="conflits96" value="">
+    <input type="hidden" name="conflits97" value="">
+    <input type="hidden" name="conflits98" value="">
+    <input type="hidden" name="conflits99" value="">
+    <input type="hidden" name="conflits00" value="">
+    <input type="hidden" name="conflits01" value="">
+    <input type="hidden" name="conflits02" value="">
+    <input type="hidden" name="conflits03" value="">
+    <input type="hidden" name="conflits04" value="">
+    <input type="hidden" name="conflits05" value="">
+    <input type="hidden" name="conflits06" value="">
+    <input type="hidden" name="conflits07" value="">
+    <input type="hidden" name="conflits08" value="">
+    <input type="hidden" name="conflits09" value="">
+</form>	
+<!-- Inclusion de footer.template  - debut -->
+  </div>
+  <div id="filetPiedDePage"></div>
+</div>
+
+
+<script>mendeleyWebImporter = {
+  downloadPdfs(e,t) { return this._call('downloadPdfs', [e,t]); },
+  open() { return this._call('open', []); },
+  setLoginToken(e) { return this._call('setLoginToken', [e]); },
+  _call(methodName, methodArgs) {
+    const id = Math.random();
+    window.postMessage({ id, token: '0.2793653034854088', methodName, methodArgs }, 'https://dossieretudiant.polymtl.ca');
+    return new Promise(resolve => {
+      const listener = window.addEventListener('message', event => {
+        const data = event.data;
+        if (typeof data !== 'object' || !('result' in data) || data.id !== id) return;
+        window.removeEventListener('message', listener);
+        resolve(data.result);
+      });
+    });
+  }
+};</script><div id="wot-new-assistant-container"><div data-reactroot=""></div></div></body><!-- Inclusion de footer.template  - fin --></html>

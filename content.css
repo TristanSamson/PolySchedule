@@ -1,0 +1,1055 @@
+/* ==========================================================================
+   PolySchedule | Modern Stylesheet for Polytechnique Montréal Schedule
+   ========================================================================== */
+
+:root {
+  --poly-bg: #ffffff;
+  --poly-surface: #ffffff;
+  --poly-surface-2: #f8fafc;
+  --poly-surface-hover: #f1f5f9;
+  --poly-border: #e2e8f0;
+  --poly-border-subtle: #f1f5f9;
+  --poly-text-main: #0f172a;
+  --poly-text-muted: #64748b;
+  --poly-text-light: #94a3b8;
+  --poly-primary: #0284c7;
+  --poly-primary-hover: #0369a1;
+  --poly-accent-red: #c53030;
+  --poly-accent-amber: #d97706;
+  --poly-accent-green: #059669;
+  --poly-shadow-sm: none;
+  --poly-shadow-md: none;
+  --poly-shadow-lg: none;
+  --poly-shadow-xl: none;
+  --poly-radius-sm: 6px;
+  --poly-radius-md: 10px;
+  --poly-radius-lg: 14px;
+  --poly-radius-xl: 18px;
+  --poly-font: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --poly-grid-time-w: 84px;
+  --poly-slot-height: 56px;
+}
+
+/* ==========================================================================
+   HOST PAGE OVERRIDES — STRICTLY SCOPED TO body.ps-modern-active
+   When classic view is active (body has no ps-modern-active), the original
+   Polytechnique portal website is 100% unmodified and untouched.
+   ========================================================================== */
+
+/* Eliminate side shadows, page darkening, and grey margins only in modern view */
+body.ps-modern-active,
+html.ps-modern-active {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body.ps-modern-active #wrapper {
+  width: 95% !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+body.ps-modern-active .container {
+  width: 100% !important;
+  max-width: 1440px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+body.ps-modern-active .container .sixteen.columns,
+body.ps-modern-active .container .columns,
+body.ps-modern-active .container .row {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Hide Decorative Lines in Modern View */
+body.ps-modern-active #bordureEntete,
+body.ps-modern-active #filetEntete,
+body.ps-modern-active #filetPiedDePage {
+  display: none !important;
+}
+
+/* Harmonized Header Div (Dossier Étudiant Banner) in Modern View */
+body.ps-modern-active #headerDiv {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 12px 0 10px 0 !important;
+  padding: 10px 16px !important;
+  background-color: #990000 !important;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+body.ps-modern-active #headerDiv h1.titreEntete,
+body.ps-modern-active #headerDiv h1 {
+  color: #ffffff !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Top Navigation Bar: Aide & Déconnexion in Modern View */
+body.ps-modern-active .lienEntete {
+  font-size: 12px !important;
+  margin-left: 8px !important;
+}
+
+body.ps-modern-active .lienEntete a {
+  color: #0284c7 !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  display: inline-block !important;
+  transition: all 0.1s linear !important;
+}
+
+body.ps-modern-active .lienEntete a:hover {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Bottom Retour à l'accueil link in Modern View */
+body.ps-modern-active .container a[href*="ValidationServlet"],
+body.ps-modern-active .container a[href*="RetourServlet"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  text-decoration: none !important;
+  padding: 8px 16px !important;
+  background-color: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  margin: 12px 0 32px 0 !important;
+  transition: all 0.1s linear !important;
+}
+
+body.ps-modern-active .container a[href*="ValidationServlet"]:hover,
+body.ps-modern-active .container a[href*="RetourServlet"]:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+/* Hide original raw elements strictly when modern view is active */
+body.ps-modern-active .poly-orig-hidden {
+  display: none !important;
+}
+
+/* Hide modern schedule root when in classic view */
+body:not(.ps-modern-active) #polyschedule-root {
+  display: none !important;
+}
+
+/* Discrete floating button when in classic view to easily re-enable modern view */
+.ps-classic-floating-btn {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 99999 !important;
+}
+
+.ps-classic-floating-btn button {
+  all: unset !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+  font-family: var(--poly-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4) !important;
+  cursor: pointer !important;
+  transition: background-color 0.1s linear !important;
+}
+
+.ps-classic-floating-btn button:hover {
+  background-color: #0369a1 !important;
+}
+
+body.ps-modern-active .ps-classic-floating-btn {
+  display: none !important;
+}
+
+/* Main Container Root */
+#polyschedule-root {
+  font-family: var(--poly-font);
+  color: var(--poly-text-main);
+  background: transparent !important;
+  background-color: transparent !important;
+  padding: 10px 0 40px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-shadow: none !important;
+  border: none !important;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#polyschedule-root *,
+#polyschedule-root *::before,
+#polyschedule-root *::after {
+  box-sizing: border-box;
+}
+
+/* Header & Controls Bar */
+.ps-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--poly-border);
+  margin-bottom: 24px;
+}
+
+.ps-title-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ps-logo-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c53030 0%, #991b1b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ps-logo-badge svg {
+  width: 26px;
+  height: 26px;
+  fill: white;
+}
+
+.ps-title-text h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--poly-text-main);
+}
+
+.ps-badge-version {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--poly-primary);
+  border-radius: 9999px;
+}
+
+.ps-subtitle {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--poly-text-muted);
+}
+
+/* Actions & Filters Toolbars */
+.ps-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-btn-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--poly-surface-2);
+  padding: 3px;
+  border-radius: var(--poly-radius-md);
+  border: 1px solid var(--poly-border);
+  gap: 2px;
+}
+
+/* Base button reset protecting against host stylesheet conflicts */
+#polyschedule-root button.ps-btn,
+#polyschedule-root button.ps-btn-tab,
+#polyschedule-root .ps-btn,
+#polyschedule-root .ps-btn-tab {
+  all: unset;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-family: var(--poly-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  border-radius: var(--poly-radius-md) !important;
+  transform: none !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Tab filter buttons */
+#polyschedule-root button.ps-btn-tab {
+  padding: 6px 12px !important;
+  height: 28px !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--poly-text-muted) !important;
+  border-radius: 6px !important;
+  transition: background-color 0.1s linear !important;
+}
+
+#polyschedule-root button.ps-btn-tab:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  color: var(--poly-text-main) !important;
+  border: 1px solid transparent !important;
+  transform: none !important;
+}
+
+#polyschedule-root button.ps-btn-tab.active {
+  background-color: var(--poly-surface) !important;
+  border: 1px solid var(--poly-border) !important;
+  color: var(--poly-text-main) !important;
+  font-weight: 600 !important;
+}
+
+#polyschedule-root button.ps-btn-tab.active:hover {
+  background-color: var(--poly-surface) !important;
+  border: 1px solid var(--poly-border) !important;
+  color: var(--poly-text-main) !important;
+  font-weight: 600 !important;
+}
+
+/* Action buttons */
+#polyschedule-root button.ps-btn {
+  padding: 8px 14px !important;
+  height: 34px !important;
+  background-color: var(--poly-surface) !important;
+  border: 1px solid var(--poly-border) !important;
+  color: var(--poly-text-main) !important;
+  transition: background-color 0.1s linear !important;
+}
+
+#polyschedule-root button.ps-btn:hover {
+  background-color: var(--poly-surface-hover) !important;
+  border: 1px solid var(--poly-border) !important;
+  color: var(--poly-text-main) !important;
+  transform: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+#polyschedule-root button.ps-btn:active {
+  background-color: var(--poly-border) !important;
+  transform: none !important;
+}
+
+#polyschedule-root button.ps-btn-primary {
+  background-color: var(--poly-primary) !important;
+  border: 1px solid var(--poly-primary) !important;
+  color: #ffffff !important;
+}
+
+#polyschedule-root button.ps-btn-primary:hover {
+  background-color: var(--poly-primary-hover) !important;
+  border: 1px solid var(--poly-primary-hover) !important;
+  color: #ffffff !important;
+  transform: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+/* Conflict Alert Banner */
+.ps-alert-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #ef4444;
+  border-radius: var(--poly-radius-md);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ps-alert-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--poly-text-main);
+}
+
+.ps-alert-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.ps-alert-details {
+  font-size: 12px;
+  color: var(--poly-text-muted);
+  margin-top: 2px;
+}
+
+/* Stats Summary Row */
+.ps-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ps-stat-card {
+  background-color: var(--poly-surface);
+  border: 1px solid var(--poly-border);
+  border-radius: var(--poly-radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: background-color 0.1s linear;
+}
+
+.ps-stat-card:hover {
+  background-color: var(--poly-surface-2);
+}
+
+.ps-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background-color: var(--poly-surface-2);
+  flex-shrink: 0;
+}
+
+.ps-stat-val {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--poly-text-main);
+}
+
+.ps-stat-lbl {
+  font-size: 12px;
+  color: var(--poly-text-muted);
+  margin-top: 1px;
+}
+
+/* Modern Timetable Weekly View */
+.ps-calendar-card {
+  background-color: var(--poly-surface);
+  border: 1px solid var(--poly-border);
+  border-radius: var(--poly-radius-lg);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.ps-calendar-header-bar {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--poly-border);
+  background-color: var(--poly-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ps-calendar-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps-calendar-wrapper {
+  overflow-x: auto;
+  position: relative;
+  background-color: var(--poly-surface);
+}
+
+.ps-grid-table {
+  display: grid;
+  width: 100%;
+  min-width: 900px;
+  position: relative;
+  user-select: none;
+}
+
+/* Day Header row */
+.ps-grid-header {
+  display: grid;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background-color: var(--poly-surface);
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.ps-day-header-cell {
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--poly-text-main);
+  border-right: 1px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-day-header-cell:last-child {
+  border-right: none;
+}
+
+.ps-day-name {
+  text-transform: capitalize;
+}
+
+.ps-day-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--poly-text-light);
+  margin-top: 2px;
+}
+
+/* Body Grid */
+.ps-grid-body {
+  display: grid;
+  position: relative;
+}
+
+/* Time Column on the Left */
+/* Time Column on the Left */
+.ps-time-column {
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid #cbd5e1;
+  background-color: var(--poly-surface-2);
+  z-index: 6;
+}
+
+.ps-time-cell {
+  height: var(--poly-slot-height);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--poly-text-muted);
+  border-bottom: 1px solid #cbd5e1;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  box-sizing: border-box;
+}
+
+.ps-time-start {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--poly-text-main);
+  letter-spacing: -0.2px;
+}
+
+.ps-time-end {
+  font-size: 11px;
+  color: var(--poly-text-muted);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* Day Column Container */
+.ps-day-column {
+  position: relative;
+  border-right: 1px solid #cbd5e1;
+  height: calc(12 * var(--poly-slot-height));
+  box-sizing: border-box;
+}
+
+.ps-day-column:last-child {
+  border-right: none;
+}
+
+.ps-slot-bg-row {
+  height: var(--poly-slot-height);
+  border-bottom: 1px solid #cbd5e1;
+  box-sizing: border-box;
+}
+
+.ps-slot-bg-row:nth-child(even) {
+  background-color: rgba(241, 245, 249, 0.45);
+}
+
+/* Event Cards Layer per Day */
+.ps-day-events {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.ps-event-card {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: var(--poly-radius-md);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-sizing: border-box;
+  z-index: 5;
+  transform: none;
+}
+
+/* Smooth darkening on hover without modifying layout, font, or filters */
+.ps-event-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background-color: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  transition: background-color 0.1s linear;
+}
+
+.ps-event-card:hover::after {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.ps-event-card:hover {
+  z-index: 30 !important;
+}
+
+.ps-event-card.dimmed {
+  opacity: 0.25 !important;
+}
+
+.ps-event-card.hidden {
+  display: none !important;
+}
+
+.ps-event-card.is-conflict {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(239, 68, 68, 0.15),
+    rgba(239, 68, 68, 0.15) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  border: 2px dashed #ef4444 !important;
+}
+
+.ps-event-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.ps-event-sigle {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.ps-badge-type {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.ps-event-title {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ps-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 5px;
+  background-color: rgba(0, 0, 0, 0.14);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ps-event-time {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Course Cards Section (Dashboard) */
+.ps-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.ps-course-card {
+  background-color: var(--poly-surface);
+  border: 1px solid var(--poly-border);
+  border-radius: var(--poly-radius-lg);
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.1s linear;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ps-course-card:hover {
+  background-color: var(--poly-surface-2);
+}
+
+.ps-course-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+}
+
+.ps-course-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ps-course-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-course-color-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.ps-course-sigle {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--poly-text-main);
+  letter-spacing: -0.2px;
+}
+
+.ps-course-credits {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--poly-primary);
+  background-color: rgba(2, 132, 199, 0.1);
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+
+.ps-course-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--poly-text-main);
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+.ps-course-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--poly-text-muted);
+  border-top: 1px solid var(--poly-border-subtle);
+  padding-top: 12px;
+  margin-top: auto;
+}
+
+.ps-course-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ps-course-teachers {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--poly-text-muted);
+  margin-top: 4px;
+}
+
+.ps-sessions-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ps-session-pill {
+  font-size: 11px;
+  padding: 4px 8px;
+  background-color: var(--poly-surface-2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Modal Popup */
+.ps-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ps-modal-card {
+  background-color: var(--poly-surface);
+  border: 1px solid var(--poly-border);
+  border-radius: var(--poly-radius-xl);
+  max-width: 520px;
+  width: 100%;
+  overflow: hidden;
+  color: var(--poly-text-main);
+  font-family: var(--poly-font);
+}
+
+.ps-modal-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--poly-border);
+}
+
+.ps-modal-body {
+  padding: 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.ps-modal-close {
+  background-color: transparent;
+  border: none;
+  font-size: 22px;
+  color: var(--poly-text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  line-height: 1;
+  transition: background-color 0.1s linear;
+}
+
+.ps-modal-close:hover {
+  background-color: var(--poly-surface-2);
+  color: var(--poly-text-main);
+}
+
+.ps-color-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ps-color-option {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.ps-color-option.selected {
+  border-color: var(--poly-text-main);
+}
+
+/* Print & PDF Export Optimization with 100% Color Preservation */
+@media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .poly-orig-hidden,
+  .ps-controls,
+  .ps-header .ps-controls,
+  #headerDiv,
+  .footer,
+  .ps-modal-backdrop,
+  .test-banner,
+  .demo-topbar {
+    display: none !important;
+  }
+
+  body .container,
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #polyschedule-root {
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .ps-calendar-card {
+    border: 1px solid #cbd5e1 !important;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .ps-event-card {
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .ps-course-card {
+    page-break-inside: avoid;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  body .container {
+    width: 98% !important;
+    padding: 0 5px !important;
+  }
+  #polyschedule-root {
+    padding: 10px 0 32px;
+  }
+  .ps-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ps-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .ps-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
