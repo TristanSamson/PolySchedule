@@ -49,28 +49,41 @@
 </head>
 <body>
 
-  <div class="demo-topbar">
-    <div class="demo-logo">
-      <span class="demo-tag">PolySchedule</span>
-      <span>Aperçu de l'Extension Firefox — Polytechnique Montréal</span>
-    </div>
-    <div style="font-size:12px; color:#cbd5e1;">
-      🎓 Simulation fidèle du portail étudiant
-    </div>
-  </div>
-
-  <div class="demo-main container">
-    <div class="row">
-      <div class="sixteen columns">
-        <h3>Liste des cours et des groupes</h3>
+  <div id="wrapper">
+    <div class="container">
+      <div id="headerDiv" class="sixteen columns">
+        <h1 class="titreEntete">DOSSIER ÉTUDIANT</h1>
       </div>
-    </div>
 
-    <div class="eight columns colSoustitreGauche"><h2 class="sousTitre">Baccalauréat en ingénierie - Génie logiciel</h2></div>
-    <div class="eight columns colSoustitreDroite">Trimestre: automne 2026</div>
+      <div class="row">
+        <div class="sixteen columns">
+          <span class="lienEntete"><a href="#">[AIDE]</a></span>
+          <span class="lienEntete"><a href="#">[Déconnexion]</a></span>
+          <h2 class="titre">Horaire Personnel</h2>
+        </div>
+        <div class="eight columns colSoustitreDroite">Trimestre: automne 2026</div>
+      </div>
 
-    <!-- Original Course Resume -->
-    <div class="wrapperPourListeCoursResume">
+      <form>
+        <div class="row">
+          <div class="sixteen columns">
+            <p class="noteEncadree">Pour protéger la confidentialité de votre dossier, vous devez vous déconnecter lorsque vous terminez votre session.</p>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="row">
+          <div class="sixteen columns">
+            <h3>Liste des cours et des groupes</h3>
+          </div>
+        </div>
+
+        <div class="eight columns colSoustitreGauche"><h2 class="sousTitre">Baccalauréat en ingénierie - Génie logiciel</h2></div>
+        <br>
+
+        <!-- Original Course Resume -->
+        <div class="wrapperPourListeCoursResume">
       <div class="row replace-bottom tableListeCoursActuels">
         <div class="two columns"><label>Sigle</label><div class="inputEmulator">INF8175</div></div>
         <div class="six columns"><label>Intitulé</label><div class="inputEmulator">IA: METHODES ET ALGORITHMES<br>Julien Arès<br>Gaël Simon Reynal</div></div>
@@ -241,11 +254,17 @@
         <div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8480 (02) DISTANCE07<br>Lab. 2 sem. (B2)</div></div>
         <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
         <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
-        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
       </div>
-    </div>
+      <hr>
+      <div class="row">
+        <div class="sixteen columns">
+          <a href="#">Retour à l'accueil</a>
+        </div>
+      </div>
+    </form>
   </div>
+</div>
 
-  <script src="content.js"></script>
+<script src="content.js"></script>
 </body>
 </html>

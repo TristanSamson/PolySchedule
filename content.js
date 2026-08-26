@@ -180,9 +180,9 @@
 
     // Extract semester info
     let termText = '';
-    const colRight = document.querySelector('.colSoustitreDroite, .colSoustitreGauche');
+    const colRight = document.querySelector('.colSoustitreDroite');
     if (colRight) {
-      termText = colRight.textContent.replace('Trimestre:', '').trim();
+      termText = colRight.textContent.replace(/Trimestre\s*:/i, '').trim();
     }
     if (!termText) {
       const bodyText = document.body ? document.body.textContent : '';
