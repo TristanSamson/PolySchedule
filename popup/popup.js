@@ -25,7 +25,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const weekLetter = isWeekA ? 'A (B1)' : 'B (B2)';
 
     if (weekIndicator) {
-      weekIndicator.innerHTML = `Semaine académique <strong>#${weekNum}</strong> • Laboratoires <strong>Semaine ${weekLetter}</strong>`;
+      const prefix = document.createTextNode('Semaine académique ');
+      const strong1 = document.createElement('strong');
+      strong1.textContent = `#${weekNum}`;
+      const mid = document.createTextNode(' • Laboratoires ');
+      const strong2 = document.createElement('strong');
+      strong2.textContent = `Semaine ${weekLetter}`;
+      weekIndicator.replaceChildren(prefix, strong1, mid, strong2);
     }
   }
   updateWeekInfo();

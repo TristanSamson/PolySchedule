@@ -1,8 +1,8 @@
 {
   "name": "polyschedule",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "scripts": {
-    "build:zip": "rm -f Releases/polySchedule-v1.0.2.zip && zip -r Releases/polySchedule-v1.0.2.zip manifest.json content.js content.css popup icons README.md LICENSE -x '*.DS_Store*'"
+    "build:zip": "rm -f Releases/polySchedule-v1.0.3.zip && zip -r Releases/polySchedule-v1.0.3.zip manifest.json content.js content.css popup icons README.md LICENSE -x '*.DS_Store*'"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"

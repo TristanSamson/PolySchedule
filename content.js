@@ -514,6 +514,55 @@
      5. UI RENDERER & INTERACTION
      ========================================================================== */
 
+  function createEl(tag, attrs = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [key, val] of Object.entries(attrs)) {
+      if (val == null) continue;
+      if (key === 'className' || key === 'class') {
+        el.className = val;
+      } else if (key === 'style' && typeof val === 'object') {
+        Object.assign(el.style, val);
+      } else if (key === 'style' && typeof val === 'string') {
+        el.style.cssText = val;
+      } else if (key === 'title') {
+        el.title = val;
+      } else if (key === 'id') {
+        el.id = val;
+      } else if (key === 'type') {
+        el.type = val;
+      } else if (key === 'dataset' && typeof val === 'object') {
+        Object.assign(el.dataset, val);
+      } else if (key.startsWith('data-')) {
+        el.setAttribute(key, val);
+      } else if (key.startsWith('on') && typeof val === 'function') {
+        el.addEventListener(key.slice(2).toLowerCase(), val);
+      } else {
+        el.setAttribute(key, val);
+      }
+    }
+    const appendChildRecursively = (child) => {
+      if (child == null || child === false) return;
+      if (Array.isArray(child)) {
+        child.forEach(appendChildRecursively);
+      } else if (child instanceof Node) {
+        el.appendChild(child);
+      } else {
+        el.appendChild(document.createTextNode(String(child)));
+      }
+    };
+    children.forEach(appendChildRecursively);
+    return el;
+  }
+
+  function createSvgIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z');
+    svg.appendChild(path);
+    return svg;
+  }
+
   function renderUI() {
     const data = STATE.parsedData;
     if (!data) return;
@@ -539,168 +588,169 @@
     const activeDays = data.stats.hasWeekend ? ALL_DAYS : ALL_DAYS.slice(0, 5);
     const timeline = data.timeline || buildTimeline([]);
 
-    root.innerHTML = `
-      <!-- Top Header & Controls -->
-      <header class="ps-header">
-        <div class="ps-title-area">
-          <div class="ps-logo-badge">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/>
-            </svg>
-          </div>
-          <div class="ps-title-text">
-            <h1>
-              PolySchedule
-            </h1>
-            <p class="ps-subtitle">
-              ${data.term} &bull; ${data.program}
-            </p>
-          </div>
-        </div>
+    // Header & Controls
+    const header = createEl('header', { class: 'ps-header' },
+      createEl('div', { class: 'ps-title-area' },
+        createEl('div', { class: 'ps-logo-badge' }, createSvgIcon()),
+        createEl('div', { class: 'ps-title-text' },
+          createEl('h1', {}, 'PolySchedule'),
+          createEl('p', { class: 'ps-subtitle' }, `${data.term} • ${data.program}`)
+        )
+      ),
+      createEl('div', { class: 'ps-controls' },
+        createEl('div', { class: 'ps-btn-group', title: "Filtrer selon l'alternance des laboratoires" },
+          createEl('button', { type: 'button', class: `ps-btn-tab ${STATE.weekFilter === 'all' ? 'active' : ''}`, 'data-action': 'filter-week', 'data-week': 'all' }, '🌟 Toutes'),
+          createEl('button', { type: 'button', class: `ps-btn-tab ${STATE.weekFilter === 'A' ? 'active' : ''}`, 'data-action': 'filter-week', 'data-week': 'A' }, '🅰️ Semaine A (B1)'),
+          createEl('button', { type: 'button', class: `ps-btn-tab ${STATE.weekFilter === 'B' ? 'active' : ''}`, 'data-action': 'filter-week', 'data-week': 'B' }, '🅱️ Semaine B (B2)')
+        ),
+        createEl('button', { type: 'button', class: 'ps-btn ps-btn-primary', id: 'ps-view-toggle', title: 'Basculer vers la vue classique' },
+          STATE.view === 'modern' ? '📋 Vue Classique' : '✨ Vue Moderne'
+        ),
+        createEl('button', { type: 'button', class: 'ps-btn', id: 'ps-export-ics', title: 'Exporter au format iCalendar (.ics) pour Google / Apple Calendar' },
+          '📥 Exporter .ics'
+        )
+      )
+    );
 
-        <div class="ps-controls">
-          <!-- Week Filter Tabs -->
-          <div class="ps-btn-group" title="Filtrer selon l'alternance des laboratoires">
-            <button type="button" class="ps-btn-tab ${STATE.weekFilter === 'all' ? 'active' : ''}" data-action="filter-week" data-week="all">
-              🌟 Toutes
-            </button>
-            <button type="button" class="ps-btn-tab ${STATE.weekFilter === 'A' ? 'active' : ''}" data-action="filter-week" data-week="A">
-              🅰️ Semaine A (B1)
-            </button>
-            <button type="button" class="ps-btn-tab ${STATE.weekFilter === 'B' ? 'active' : ''}" data-action="filter-week" data-week="B">
-              🅱️ Semaine B (B2)
-            </button>
-          </div>
+    // Conflicts Alert Banner
+    let alertBanner = null;
+    if (data.conflicts.length > 0) {
+      const conflictDetails = createEl('div', { class: 'ps-alert-details' });
+      data.conflicts.forEach((c, idx) => {
+        if (idx > 0) conflictDetails.appendChild(document.createElement('br'));
+        const line = createEl('span', {},
+          '• ',
+          createEl('strong', {}, c.course1),
+          ' et ',
+          createEl('strong', {}, c.course2),
+          ` le ${c.day} (${c.time})`
+        );
+        conflictDetails.appendChild(line);
+      });
 
-          <!-- View Switcher -->
-          <button type="button" class="ps-btn ps-btn-primary" id="ps-view-toggle" title="Basculer vers la vue classique">
-            ${STATE.view === 'modern' ? '📋 Vue Classique' : '✨ Vue Moderne'}
-          </button>
+      alertBanner = createEl('div', { class: 'ps-alert-banner' },
+        createEl('div', { class: 'ps-alert-content' },
+          createEl('span', { class: 'ps-alert-icon' }, '⚠️'),
+          createEl('div', {},
+            createEl('strong', {}, `${data.conflicts.length} Conflit(s) d'horaire détecté(s) :`),
+            conflictDetails
+          )
+        )
+      );
+    }
 
-          <!-- Export Actions -->
-          <button type="button" class="ps-btn" id="ps-export-ics" title="Exporter au format iCalendar (.ics) pour Google / Apple Calendar">
-            📥 Exporter .ics
-          </button>
-        </div>
-      </header>
+    // Statistics Dashboard Row
+    const statsGrid = createEl('div', { class: 'ps-stats-grid' },
+      createEl('div', { class: 'ps-stat-card' },
+        createEl('div', { class: 'ps-stat-icon' }, '🎓'),
+        createEl('div', {},
+          createEl('div', { class: 'ps-stat-val' }, data.stats.totalCredits.toFixed(1)),
+          createEl('div', { class: 'ps-stat-lbl' }, 'Crédits inscrits')
+        )
+      ),
+      createEl('div', { class: 'ps-stat-card' },
+        createEl('div', { class: 'ps-stat-icon' }, '📚'),
+        createEl('div', {},
+          createEl('div', { class: 'ps-stat-val' }, String(data.stats.courseCount)),
+          createEl('div', { class: 'ps-stat-lbl' }, 'Cours au trimestre')
+        )
+      ),
+      createEl('div', { class: 'ps-stat-card' },
+        createEl('div', { class: 'ps-stat-icon' }, '⏱️'),
+        createEl('div', {},
+          createEl('div', { class: 'ps-stat-val' }, `${data.stats.totalHours}h / sem`),
+          createEl('div', { class: 'ps-stat-lbl' }, 'Heures en classe')
+        )
+      ),
+      createEl('div', { class: 'ps-stat-card' },
+        createEl('div', { class: 'ps-stat-icon' }, data.stats.conflictCount > 0 ? '⚠️' : '✅'),
+        createEl('div', {},
+          createEl('div', { class: 'ps-stat-val' }, String(data.stats.conflictCount)),
+          createEl('div', { class: 'ps-stat-lbl' }, "Conflits d'horaire")
+        )
+      )
+    );
 
-      <!-- Conflicts Alert Banner -->
-      ${data.conflicts.length > 0 ? `
-        <div class="ps-alert-banner">
-          <div class="ps-alert-content">
-            <span class="ps-alert-icon">⚠️</span>
-            <div>
-              <strong>${data.conflicts.length} Conflit(s) d'horaire détecté(s) :</strong>
-              <div class="ps-alert-details">
-                ${data.conflicts.map(c => `• <strong>${c.course1}</strong> et <strong>${c.course2}</strong> le ${c.day} (${c.time})`).join('<br>')}
-              </div>
-            </div>
-          </div>
-        </div>
-      ` : ''}
+    // Weekly Schedule Calendar View
+    const weekLabel = STATE.weekFilter === 'all' ? 'Toutes les semaines' : STATE.weekFilter === 'A' ? 'Semaine A (B1)' : 'Semaine B (B2)';
 
-      <!-- Statistics Dashboard Row -->
-      <div class="ps-stats-grid">
-        <div class="ps-stat-card">
-          <div class="ps-stat-icon">🎓</div>
-          <div>
-            <div class="ps-stat-val">${data.stats.totalCredits.toFixed(1)}</div>
-            <div class="ps-stat-lbl">Crédits inscrits</div>
-          </div>
-        </div>
-        <div class="ps-stat-card">
-          <div class="ps-stat-icon">📚</div>
-          <div>
-            <div class="ps-stat-val">${data.stats.courseCount}</div>
-            <div class="ps-stat-lbl">Cours au trimestre</div>
-          </div>
-        </div>
-        <div class="ps-stat-card">
-          <div class="ps-stat-icon">⏱️</div>
-          <div>
-            <div class="ps-stat-val">${data.stats.totalHours}h / sem</div>
-            <div class="ps-stat-lbl">Heures en classe</div>
-          </div>
-        </div>
-        <div class="ps-stat-card">
-          <div class="ps-stat-icon">${data.stats.conflictCount > 0 ? '⚠️' : '✅'}</div>
-          <div>
-            <div class="ps-stat-val">${data.stats.conflictCount}</div>
-            <div class="ps-stat-lbl">Conflits d'horaire</div>
-          </div>
-        </div>
-      </div>
+    const gridHeader = createEl('div', {
+      class: 'ps-grid-header',
+      style: `grid-column: 1 / -1; grid-template-columns: var(--poly-grid-time-w) repeat(${activeDays.length}, 1fr);`
+    },
+      createEl('div', { class: 'ps-day-header-cell', style: 'background:var(--poly-surface-2);' },
+        createEl('span', {}, 'Période')
+      ),
+      ...activeDays.map(d =>
+        createEl('div', { class: 'ps-day-header-cell' },
+          createEl('span', { class: 'ps-day-name' }, d),
+          createEl('span', { class: 'ps-day-sub' }, DAY_SHORT_LABELS[d] || '')
+        )
+      )
+    );
 
-      <!-- Weekly Schedule Calendar View -->
-      <section class="ps-calendar-card">
-        <div class="ps-calendar-header-bar">
-          <h2 class="ps-calendar-title">
-            🗓️ Grille Hebdomadaire
-            <span style="font-size:12px; font-weight:normal; color:var(--poly-text-muted);">
-              (${STATE.weekFilter === 'all' ? 'Toutes les semaines' : STATE.weekFilter === 'A' ? 'Semaine A (B1)' : 'Semaine B (B2)'})
-            </span>
-          </h2>
-          <span style="font-size:12px; color:var(--poly-text-muted);">
-            Cliquez sur un cours pour voir les détails
-          </span>
-        </div>
+    const timeColumn = createEl('div', { class: 'ps-time-column', style: `height:${timeline.height}px;` },
+      ...timeline.rows.map(r =>
+        createEl('div', { class: 'ps-time-cell' },
+          createEl('span', { class: 'ps-time-start' }, minutesToTime(r.startMin)),
+          createEl('span', { class: 'ps-time-end' }, minutesToTime(r.endMin))
+        )
+      )
+    );
 
-        <div class="ps-calendar-wrapper">
-          <div class="ps-grid-table" style="grid-template-columns: var(--poly-grid-time-w) repeat(${activeDays.length}, 1fr);">
-            
-            <!-- Header Row -->
-            <div class="ps-grid-header" style="grid-column: 1 / -1; grid-template-columns: var(--poly-grid-time-w) repeat(${activeDays.length}, 1fr);">
-              <div class="ps-day-header-cell" style="background:var(--poly-surface-2);">
-                <span>Période</span>
-              </div>
-              ${activeDays.map(d => `
-                <div class="ps-day-header-cell">
-                  <span class="ps-day-name">${d}</span>
-                  <span class="ps-day-sub">${DAY_SHORT_LABELS[d]}</span>
-                </div>
-              `).join('')}
-            </div>
+    const dayColumns = activeDays.map(day =>
+      createEl('div', { class: 'ps-day-column', 'data-day': day, style: `height:${timeline.height}px;` },
+        ...timeline.rows.map(() => createEl('div', { class: 'ps-slot-bg-row' })),
+        createEl('div', { class: 'ps-day-events', id: `ps-events-day-${day}` })
+      )
+    );
 
-            <!-- Body Grid Container with discrete Day Columns -->
-            <div class="ps-grid-body" style="grid-column: 1 / -1; grid-template-columns: var(--poly-grid-time-w) repeat(${activeDays.length}, 1fr);">
-              
-              <!-- Leftmost Time Column -->
-              <div class="ps-time-column" style="height:${timeline.height}px;">
-                ${timeline.rows.map(r => `
-                  <div class="ps-time-cell">
-                    <span class="ps-time-start">${minutesToTime(r.startMin)}</span>
-                    <span class="ps-time-end">${minutesToTime(r.endMin)}</span>
-                  </div>
-                `).join('')}
-              </div>
+    const gridBody = createEl('div', {
+      class: 'ps-grid-body',
+      style: `grid-column: 1 / -1; grid-template-columns: var(--poly-grid-time-w) repeat(${activeDays.length}, 1fr);`
+    },
+      timeColumn,
+      ...dayColumns
+    );
 
-              <!-- Day Columns with background grid lines and event cards inside each day -->
-              ${activeDays.map(day => `
-                <div class="ps-day-column" data-day="${day}" style="height:${timeline.height}px;">
-                  ${timeline.rows.map(() => `<div class="ps-slot-bg-row"></div>`).join('')}
-                  <div class="ps-day-events" id="ps-events-day-${day}"></div>
-                </div>
-              `).join('')}
+    const calendarSection = createEl('section', { class: 'ps-calendar-card' },
+      createEl('div', { class: 'ps-calendar-header-bar' },
+        createEl('h2', { class: 'ps-calendar-title' },
+          '🗓️ Grille Hebdomadaire ',
+          createEl('span', { style: 'font-size:12px; font-weight:normal; color:var(--poly-text-muted);' }, `(${weekLabel})`)
+        ),
+        createEl('span', { style: 'font-size:12px; color:var(--poly-text-muted);' }, 'Cliquez sur un cours pour voir les détails')
+      ),
+      createEl('div', { class: 'ps-calendar-wrapper' },
+        createEl('div', {
+          class: 'ps-grid-table',
+          style: `grid-template-columns: var(--poly-grid-time-w) repeat(${activeDays.length}, 1fr);`
+        },
+          gridHeader,
+          gridBody
+        )
+      )
+    );
 
-            </div>
+    // Courses List Cards Section
+    const coursesCount = Object.keys(data.courses).length;
+    const coursesSection = createEl('section', { class: 'ps-courses-section' },
+      createEl('h2', { class: 'ps-section-title' }, `📋 Sommaire des cours inscrits (${coursesCount})`),
+      createEl('div', { class: 'ps-courses-grid' },
+        ...Object.values(data.courses).map(c => renderCourseCard(c))
+      )
+    );
 
-          </div>
-        </div>
-      </section>
+    const modalContainer = createEl('div', { id: 'ps-modal-container' });
 
-      <!-- Courses List Cards Section -->
-      <section class="ps-courses-section">
-        <h2 class="ps-section-title">
-          📋 Sommaire des cours inscrits (${Object.keys(data.courses).length})
-        </h2>
-        <div class="ps-courses-grid">
-          ${Object.values(data.courses).map(c => renderCourseCard(c)).join('')}
-        </div>
-      </section>
-
-      <!-- Modal Container -->
-      <div id="ps-modal-container"></div>
-    `;
+    root.replaceChildren(
+      header,
+      ...(alertBanner ? [alertBanner] : []),
+      statsGrid,
+      calendarSection,
+      coursesSection,
+      modalContainer
+    );
 
     // Render Event Blocks inside each day column
     renderGridEventBlocks(activeDays);
@@ -720,45 +770,53 @@
 
     const sessions = course.sessions || [];
 
-    return `
-      <div class="ps-course-card" data-sigle="${course.sigle}">
-        <div class="ps-course-card-accent" style="background:${color.bg};"></div>
-        <div>
-          <div class="ps-course-card-header">
-            <div class="ps-course-header-left">
-              <span class="ps-course-color-swatch" style="background:${color.bg};" title="Changer la couleur" data-action="pick-color" data-sigle="${course.sigle}"></span>
-              <span class="ps-course-sigle">${course.sigle}</span>
-            </div>
-            <span class="ps-course-credits">${course.credits ? course.credits + ' cr.' : '—'}</span>
-          </div>
-          <div class="ps-course-name">${course.title || course.sigle}</div>
-        </div>
+    const sessionPills = sessions.map(s => {
+      const bInfo = getBuildingInfo(s.room);
+      const rightChildren = [`${bInfo.icon} ${s.room}`];
+      if (s.frequency === 'B1') {
+        rightChildren.push(' ', createEl('span', { style: 'color:#d97706;font-weight:700;' }, '[Sem. A]'));
+      } else if (s.frequency === 'B2') {
+        rightChildren.push(' ', createEl('span', { style: 'color:#8b5cf6;font-weight:700;' }, '[Sem. B]'));
+      }
 
-        <div class="ps-course-details">
-          <div class="ps-course-detail-row">
-            <span>Gr. Théorie : <strong>${course.groupeTheo || '—'}</strong></span>
-            <span>Gr. Labo : <strong>${course.groupeLab || '—'}</strong></span>
-          </div>
-          <div class="ps-course-teachers">
-            <span>👤 ${teachersStr}</span>
-          </div>
-          
-          <div class="ps-sessions-list">
-            ${sessions.map(s => {
-              const bInfo = getBuildingInfo(s.room);
-              const freqBadge = s.frequency === 'B1' ? '<span style="color:#d97706;font-weight:700;">[Sem. A]</span>' :
-                                s.frequency === 'B2' ? '<span style="color:#8b5cf6;font-weight:700;">[Sem. B]</span>' : '';
-              return `
-                <div class="ps-session-pill">
-                  <span><strong>${s.day}</strong> ${s.startTime}–${s.endTime} (${s.type})</span>
-                  <span>${bInfo.icon} ${s.room} ${freqBadge}</span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-    `;
+      return createEl('div', { class: 'ps-session-pill' },
+        createEl('span', {},
+          createEl('strong', {}, s.day),
+          ` ${s.startTime}–${s.endTime} (${s.type})`
+        ),
+        createEl('span', {}, ...rightChildren)
+      );
+    });
+
+    return createEl('div', { class: 'ps-course-card', 'data-sigle': course.sigle },
+      createEl('div', { class: 'ps-course-card-accent', style: `background:${color.bg};` }),
+      createEl('div', {},
+        createEl('div', { class: 'ps-course-card-header' },
+          createEl('div', { class: 'ps-course-header-left' },
+            createEl('span', {
+              class: 'ps-course-color-swatch',
+              style: `background:${color.bg};`,
+              title: 'Changer la couleur',
+              'data-action': 'pick-color',
+              'data-sigle': course.sigle
+            }),
+            createEl('span', { class: 'ps-course-sigle' }, course.sigle)
+          ),
+          createEl('span', { class: 'ps-course-credits' }, course.credits ? `${course.credits} cr.` : '—')
+        ),
+        createEl('div', { class: 'ps-course-name' }, course.title || course.sigle)
+      ),
+      createEl('div', { class: 'ps-course-details' },
+        createEl('div', { class: 'ps-course-detail-row' },
+          createEl('span', {}, 'Gr. Théorie : ', createEl('strong', {}, course.groupeTheo || '—')),
+          createEl('span', {}, 'Gr. Labo : ', createEl('strong', {}, course.groupeLab || '—'))
+        ),
+        createEl('div', { class: 'ps-course-teachers' },
+          createEl('span', {}, `👤 ${teachersStr}`)
+        ),
+        createEl('div', { class: 'ps-sessions-list' }, ...sessionPills)
+      )
+    );
   }
 
   function renderGridEventBlocks(activeDays) {
@@ -768,7 +826,7 @@
     activeDays.forEach(day => {
       const dayContainer = document.getElementById(`ps-events-day-${day}`);
       if (!dayContainer) return;
-      dayContainer.innerHTML = '';
+      dayContainer.replaceChildren();
 
       const rawDayBlocks = STATE.parsedData.blocks.filter(b => b.day === day);
       if (rawDayBlocks.length === 0) return;
@@ -834,27 +892,20 @@
           const color = getCourseColor(block.sigle);
           const bInfo = getBuildingInfo(block.room);
 
-          const card = document.createElement('div');
-          card.className = `ps-event-card ${block.isConflict ? 'is-conflict' : ''} ${isDimmed ? 'dimmed' : ''} ${isHidden ? 'hidden' : ''}`;
-          card.setAttribute('data-id', block.id);
-          card.setAttribute('data-sigle', block.sigle);
-
-          card.style.top = `${top}px`;
-          card.style.height = `${height}px`;
-
-          if (totalCols > 1) {
-            const colWidthPct = 100 / totalCols;
-            const leftPct = block.colIndex * colWidthPct;
-            card.style.left = `calc(${leftPct}% + 2px)`;
-            card.style.width = `calc(${colWidthPct}% - 4px)`;
-          } else {
-            card.style.left = '3px';
-            card.style.width = 'calc(100% - 6px)';
-          }
-
-          card.style.background = color.bg;
-          card.style.color = color.text;
-          card.style.borderColor = color.border;
+          const card = createEl('div', {
+            class: `ps-event-card ${block.isConflict ? 'is-conflict' : ''} ${isDimmed ? 'dimmed' : ''} ${isHidden ? 'hidden' : ''}`,
+            'data-id': block.id,
+            'data-sigle': block.sigle,
+            style: {
+              top: `${top}px`,
+              height: `${height}px`,
+              background: color.bg,
+              color: color.text,
+              borderColor: color.border,
+              left: totalCols > 1 ? `calc(${block.colIndex * (100 / totalCols)}% + 2px)` : '3px',
+              width: totalCols > 1 ? `calc(${100 / totalCols}% - 4px)` : 'calc(100% - 6px)'
+            }
+          });
 
           const courseData = STATE.parsedData.courses[block.sigle] || {};
           const titleText = courseData.title || block.sigle;
@@ -863,24 +914,29 @@
           if (block.frequency === 'B1') freqTag = '• Sem. A';
           else if (block.frequency === 'B2') freqTag = '• Sem. B';
 
-          card.innerHTML = `
-            <div>
-              <div class="ps-event-top">
-                <span class="ps-event-sigle">${block.sigle}</span>
-                <span class="ps-badge-type" style="background:rgba(0,0,0,0.2);">${block.type === 'Cours' ? 'Théorie' : block.type === 'Laboratoire' ? 'Lab' : 'Théorie / Lab'}</span>
-              </div>
-              ${height > 58 ? `<div class="ps-event-title" title="${titleText}">${titleText}</div>` : ''}
-            </div>
+          const topWrap = createEl('div', {},
+            createEl('div', { class: 'ps-event-top' },
+              createEl('span', { class: 'ps-event-sigle' }, block.sigle),
+              createEl('span', { class: 'ps-badge-type', style: 'background:rgba(0,0,0,0.2);' },
+                block.type === 'Cours' ? 'Théorie' : block.type === 'Laboratoire' ? 'Lab' : 'Théorie / Lab'
+              )
+            ),
+            height > 58 ? createEl('div', { class: 'ps-event-title', title: titleText }, titleText) : null
+          );
 
-            <div class="ps-event-meta">
-              <span class="ps-meta-item">
-                ${bInfo.icon} ${block.room}
-              </span>
-              ${block.groupe ? `<span class="ps-meta-item">Gr. ${block.groupe}</span>` : ''}
-              <span class="ps-event-time">${block.startTime}–${block.endTime} ${freqTag}</span>
-            </div>
-          `;
+          const metaItems = [
+            createEl('span', { class: 'ps-meta-item' }, `${bInfo.icon} ${block.room}`)
+          ];
+          if (block.groupe) {
+            metaItems.push(createEl('span', { class: 'ps-meta-item' }, `Gr. ${block.groupe}`));
+          }
+          metaItems.push(
+            createEl('span', { class: 'ps-event-time' }, `${block.startTime}–${block.endTime}${freqTag ? ' ' + freqTag : ''}`)
+          );
 
+          const metaDiv = createEl('div', { class: 'ps-event-meta' }, ...metaItems);
+
+          card.append(topWrap, metaDiv);
           card.addEventListener('click', () => openCourseModal(block.sigle, block));
           dayContainer.appendChild(card);
         });
@@ -897,6 +953,7 @@
     if (!course) return;
 
     const modalContainer = document.getElementById('ps-modal-container');
+    if (!modalContainer) return;
     const color = getCourseColor(sigle);
     const teachersList = course.teachers && course.teachers.length > 0 ? course.teachers : ['Non spécifié'];
     const sessions = course.sessions || [];
@@ -907,73 +964,78 @@
       '#84CC16', '#475569', '#E11D48', '#7C3AED', '#0D9488'
     ];
 
-    modalContainer.innerHTML = `
-      <div class="ps-modal-backdrop" id="ps-modal-backdrop">
-        <div class="ps-modal-card">
-          <div class="ps-modal-header" style="background:${color.bg}; color:${color.text};">
-            <div>
-              <h3 style="margin:0; font-size:18px; font-weight:800;">${course.sigle}</h3>
-              <div style="font-size:13px; opacity:0.9; margin-top:2px;">${course.title || course.sigle}</div>
-            </div>
-            <button type="button" class="ps-modal-close" id="ps-modal-close" style="color:${color.text};">&times;</button>
-          </div>
+    const closeBtn = createEl('button', {
+      type: 'button',
+      class: 'ps-modal-close',
+      id: 'ps-modal-close',
+      style: `color:${color.text};`
+    }, '×');
 
-          <div class="ps-modal-body">
-            <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
-              <div><strong>Crédits :</strong> ${course.credits ? course.credits + ' cr.' : 'N/A'}</div>
-              <div><strong>Gr. Théorie :</strong> ${course.groupeTheo || '—'} &bull; <strong>Gr. Lab :</strong> ${course.groupeLab || '—'}</div>
-            </div>
+    const modalBackdrop = createEl('div', { class: 'ps-modal-backdrop', id: 'ps-modal-backdrop' },
+      createEl('div', { class: 'ps-modal-card' },
+        createEl('div', { class: 'ps-modal-header', style: `background:${color.bg}; color:${color.text};` },
+          createEl('div', {},
+            createEl('h3', { style: 'margin:0; font-size:18px; font-weight:800;' }, course.sigle),
+            createEl('div', { style: 'font-size:13px; opacity:0.9; margin-top:2px;' }, course.title || course.sigle)
+          ),
+          closeBtn
+        ),
+        createEl('div', { class: 'ps-modal-body' },
+          createEl('div', { style: 'display:flex; justify-content:space-between; margin-bottom:16px;' },
+            createEl('div', {}, createEl('strong', {}, 'Crédits : '), course.credits ? `${course.credits} cr.` : 'N/A'),
+            createEl('div', {},
+              createEl('strong', {}, 'Gr. Théorie : '), course.groupeTheo || '—', ' • ',
+              createEl('strong', {}, 'Gr. Lab : '), course.groupeLab || '—'
+            )
+          ),
+          createEl('div', { style: 'margin-bottom:16px;' },
+            createEl('strong', {}, '👤 Enseignant(s) :'),
+            createEl('ul', { style: 'margin:6px 0 0 18px; padding:0;' },
+              ...teachersList.map(t => createEl('li', {}, t))
+            )
+          ),
+          createEl('div', { style: 'margin-bottom:16px;' },
+            createEl('strong', {}, '🗓️ Séances de la semaine :'),
+            createEl('div', { style: 'margin-top:8px; display:flex; flex-direction:column; gap:6px;' },
+              ...sessions.map(s => {
+                const b = getBuildingInfo(s.room);
+                return createEl('div', {
+                  style: 'padding:8px 12px; background:var(--poly-surface-2); border-radius:8px; display:flex; justify-content:space-between; align-items:center;'
+                },
+                  createEl('div', {},
+                    createEl('strong', {}, s.day), ` : ${s.startTime} – ${s.endTime} (${s.type})`,
+                    createEl('div', { style: 'font-size:11px; color:var(--poly-text-muted);' }, `${b.building} • ${b.floor}`)
+                  ),
+                  createEl('span', { style: 'font-weight:700; font-size:12px;' }, `${b.icon} ${s.room}`)
+                );
+              })
+            )
+          ),
+          createEl('div', { style: 'margin-top:20px; border-top:1px solid var(--poly-border); padding-top:16px;' },
+            createEl('strong', {}, '🎨 Personnaliser la couleur du cours :'),
+            createEl('div', { class: 'ps-color-picker-row' },
+              ...availableColors.map(c =>
+                createEl('span', {
+                  class: `ps-color-option ${color.bg === c ? 'selected' : ''}`,
+                  style: `background:${c};`,
+                  'data-color': c
+                })
+              )
+            )
+          )
+        )
+      )
+    );
 
-            <div style="margin-bottom:16px;">
-              <strong>👤 Enseignant(s) :</strong>
-              <ul style="margin:6px 0 0 18px; padding:0;">
-                ${teachersList.map(t => `<li>${t}</li>`).join('')}
-              </ul>
-            </div>
+    modalContainer.replaceChildren(modalBackdrop);
 
-            <div style="margin-bottom:16px;">
-              <strong>🗓️ Séances de la semaine :</strong>
-              <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
-                ${sessions.map(s => {
-                  const b = getBuildingInfo(s.room);
-                  return `
-                    <div style="padding:8px 12px; background:var(--poly-surface-2); border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
-                      <div>
-                        <strong>${s.day}</strong> : ${s.startTime} – ${s.endTime} (${s.type})
-                        <div style="font-size:11px; color:var(--poly-text-muted);">${b.building} • ${b.floor}</div>
-                      </div>
-                      <span style="font-weight:700; font-size:12px;">${b.icon} ${s.room}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeModal();
+    });
 
-            <!-- Custom Color Picker -->
-            <div style="margin-top:20px; border-top:1px solid var(--poly-border); padding-top:16px;">
-              <strong>🎨 Personnaliser la couleur du cours :</strong>
-              <div class="ps-color-picker-row">
-                ${availableColors.map(c => `
-                  <span class="ps-color-option ${color.bg === c ? 'selected' : ''}" style="background:${c};" data-color="${c}"></span>
-                `).join('')}
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    `;
-
-    const closeBtn = document.getElementById('ps-modal-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        closeModal();
-      });
-    }
-
-    document.getElementById('ps-modal-backdrop').addEventListener('click', (e) => {
+    modalBackdrop.addEventListener('click', (e) => {
       if (e.target.id === 'ps-modal-backdrop') {
         e.preventDefault();
         e.stopPropagation();
@@ -996,7 +1058,7 @@
 
   function closeModal() {
     const modalContainer = document.getElementById('ps-modal-container');
-    if (modalContainer) modalContainer.innerHTML = '';
+    if (modalContainer) modalContainer.replaceChildren();
   }
 
   function bindUIEvents() {
