@@ -32,10 +32,7 @@ Download the latest `polySchedule-v1.0.3.zip` archive from the **Releases** sect
 
 ### Mozilla Firefox
 
-1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on...**.
-3. Select the downloaded `polySchedule-v1.0.3.zip` archive (or the `manifest.json` file inside the extracted directory).
-4. Navigate to your student schedule on the [Polytechnique Montréal Student Portal](https://dossieretudiant.polymtl.ca/WebEtudiant7/PresentationHorairePersServlet).
+1. Install the extension from this [link](https://addons.mozilla.org/en-CA/firefox/addon/polyschedule/)
 
 ---
 
