@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolySchedule | Aperçu Direct</title>
+  <link rel="stylesheet" href="../content.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .test-banner {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .test-tag {
+      background: #c53030;
+      color: white;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    .container {
+      max-width: 1440px;
+      width: 95%;
+      margin: 16px auto;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="test-banner">
+    <div>
+      <span class="test-tag">PolySchedule Test Harness</span>
+      <span>Environnement de test local sans dépendance aux permissions Firefox file://</span>
+    </div>
+    <div style="font-size:12px; color:#cbd5e1;">
+      Automne 2026 • Génie Informatique
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="sixteen columns">
+        <h3>Liste des cours et des groupes</h3>
+      </div>
+    </div>
+
+    <div class="eight columns colSoustitreGauche"><h2 class="sousTitre">Baccalauréat en ingénierie - Génie informatique</h2></div>
+    <div class="eight columns colSoustitreDroite">Trimestre: automne 2026</div>
+
+    <!-- Original Course Resume -->
+    <div class="wrapperPourListeCoursResume">
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Sigle</label><div class="inputEmulator">INF8102</div></div>
+        <div class="six columns"><label>Intitulé</label><div class="inputEmulator">SECURITE INFONUAGIQUE<br>Abdeljalil Beniiche<br>Hadil Amor</div></div>
+        <div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div>
+        <div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">02</div></div>
+        <div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Sigle</label><div class="inputEmulator">INF8108</div></div>
+        <div class="six columns"><label>Intitulé</label><div class="inputEmulator">GESTION ET CHASSE CYBERMENACE<br>Omar Abdul Wahab<br>N'Famoussa Kounon Nanamou</div></div>
+        <div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div>
+        <div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">01</div></div>
+        <div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Sigle</label><div class="inputEmulator">INF8402</div></div>
+        <div class="six columns"><label>Intitulé</label><div class="inputEmulator">SECURITE RESEAUX FIXES ET MOB.<br>Alejandro Quintero<br>Nathan Fradet</div></div>
+        <div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div>
+        <div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">02</div></div>
+        <div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Sigle</label><div class="inputEmulator">LOG8235</div></div>
+        <div class="six columns"><label>Intitulé</label><div class="inputEmulator">AGENTS INTELLIGENTS JEUX VIDEO<br>Daryl Barampanze</div></div>
+        <div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div>
+        <div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">01</div></div>
+        <div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Sigle</label><div class="inputEmulator">LOG8430E</div></div>
+        <div class="six columns"><label>Intitulé</label><div class="inputEmulator">SOFTWARE ARCH.ADVANCED.DESIGN<br>Zohreh Sharafi<br>Fatima Zohra Oulaidi</div></div>
+        <div class="three columns"><label>Groupe théorique</label><div class="inputEmulator">01</div></div>
+        <div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">01</div></div>
+        <div class="two columns"><label>Crédits</label><div class="inputEmulator">3.0</div></div>
+      </div>
+      <!-- Totals row emitted by the portal: no sigle, must be ignored by the parser -->
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Sigle</label><div class="inputEmulator"></div></div>
+        <div class="six columns"><label>Intitulé</label><div class="inputEmulator"></div></div>
+        <div class="three columns"><label>Groupe théorique</label><div class="inputEmulator"></div></div>
+        <div class="three columns"><label>Groupe laboratoire</label><div class="inputEmulator">Total des crédits:</div></div>
+        <div class="two columns"><label>Crédits</label><div class="inputEmulator">15.0</div></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="sixteen columns">
+        <h3>Horaire Détaillé </h3>
+      </div>
+    </div>
+
+    <!-- Original Schedule Table -->
+    <div class="wrapperPourListeCoursActuels">
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">08h30</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator">INF8102 (01) B-405</div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator">INF8402 (01) L-1720</div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator">LOG8430E (01) L-3714<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">09h30</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator">INF8102 (01) B-405</div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator">INF8402 (01) L-1720</div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator">LOG8430E (01) L-3714<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">10h30</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator">INF8102 (01) B-405</div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator">INF8402 (01) L-1720</div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator">LOG8430E (01) L-3714<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">11h30</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator">INF8102 (02) L-4714<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">12h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator">INF8108 (01) B-405</div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator">LOG8430E (01) J-1035</div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator">INF8102 (02) L-4714<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">13h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator">INF8108 (01) B-405</div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator">LOG8430E (01) J-1035</div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8108 (01) L-4712<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator">INF8102 (02) L-4714<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">14h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator">INF8108 (01) B-405</div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator">LOG8430E (01) J-1035</div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8108 (01) L-4712<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">15h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG8235 (01) L-4818</div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator">INF8108 (01) L-4712<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">16h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG8235 (01) L-4818</div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">17h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><font color="#FF0000"><div class="inputEmulator">INF8402 (02) DISTANCE03<br>Lab. 2 sem. (B2)</div><div class="conflitSeparator"></div><div class="inputEmulator">LOG8235 (01) L-4818</div><div class="conflitSeparator"></div></font></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">18h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator">INF8402 (02) DISTANCE03<br>Lab. 2 sem. (B2)</div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">19h00</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG8235 (01) L-4818<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">19h45</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator">INF8402 (02) DISTANCE03<br>Lab. 2 sem. (B2)</div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">20h00</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG8235 (01) L-4818<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+      <div class="row replace-bottom tableListeCoursActuels">
+        <div class="two columns"><label>Période</label><div class="inputEmulator">21h00</div></div>
+        <div class="two columns"><label>Lundi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mardi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Mercredi</label><div class="inputEmulator">LOG8235 (01) L-4818<br>Lab. 2 sem. (B1)</div></div>
+        <div class="two columns"><label>Jeudi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Vendredi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Samedi</label><div class="inputEmulator"></div></div>
+        <div class="two columns"><label>Dimanche</label><div class="inputEmulator"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../content.js"></script>
+</body>
+</html>

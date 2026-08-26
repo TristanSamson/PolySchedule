@@ -19,24 +19,63 @@
      1. CONSTANTS & CONFIGURATION
      ========================================================================== */
 
-  // Polytechnique periods: each registered period starts at :30 or :45 and lasts 1 hour
-  const PERIODS = [
-    { name: '08h30', start: '08:30', end: '09:30', index: 0 },
-    { name: '09h30', start: '09:30', end: '10:30', index: 1 },
-    { name: '10h30', start: '10:30', end: '11:30', index: 2 },
-    { name: '11h30', start: '11:30', end: '12:30', index: 3 },
-    { name: '12h45', start: '12:45', end: '13:45', index: 4 },
-    { name: '13h45', start: '13:45', end: '14:45', index: 5 },
-    { name: '14h45', start: '14:45', end: '15:45', index: 6 },
-    { name: '15h45', start: '15:45', end: '16:45', index: 7 },
-    { name: '16h45', start: '16:45', end: '17:45', index: 8 },
-    { name: '17h45', start: '17:45', end: '18:45', index: 9 },
-    { name: '18h45', start: '18:45', end: '19:45', index: 10 },
-    { name: '19h45', start: '19:45', end: '20:45', index: 11 },
+  // A Polytechnique period is named "HHhMM" and lasts one hour. The portal emits
+  // whichever periods a student is actually registered for — evening labs run on
+  // 19h00 / 20h00 / 21h00, which overlap the regular 18h45 and 19h45 slots — so the
+  // timeline is derived from the page instead of matched against a fixed list.
+  // These names are only the fallback used when no schedule table is present.
+  const DEFAULT_PERIOD_NAMES = [
+    '08h30', '09h30', '10h30', '11h30', '12h45', '13h45',
+    '14h45', '15h45', '16h45', '17h45', '18h45', '19h45'
   ];
 
-  const PERIOD_BY_NAME = {};
-  PERIODS.forEach((p, idx) => { PERIOD_BY_NAME[p.name] = { ...p, index: idx }; });
+  const PERIOD_DURATION_MIN = 60;
+  const SLOT_HEIGHT = 56; // px per hour row; mirrors --poly-slot-height in content.css
+
+  // Polytechnique's midday break falls between the 11h30 period (ends 12:30) and
+  // the 12h45 period (starts 12:45): a 15-minute gap in the period grid. A session
+  // spanning it (e.g. a 3-hour lab) is still one continuous course, not two — but
+  // those 15 minutes are never taught, so they must not count toward its duration
+  // (that's computed separately as period-count × 60 min, see the merge loop below).
+  // This tolerance only governs whether two rows are treated as the same session.
+  const MERGE_GAP_TOLERANCE_MIN = 15;
+
+  function parsePeriodName(rawName) {
+    const match = String(rawName || '').trim().match(/^(\d{1,2})\s*[hH:]\s*(\d{2})$/);
+    if (!match) return null;
+    const hours = parseInt(match[1], 10);
+    const minutes = parseInt(match[2], 10);
+    if (hours > 23 || minutes > 59) return null;
+    const startMin = hours * 60 + minutes;
+    return {
+      name: `${String(hours).padStart(2, '0')}h${match[2]}`,
+      startMin,
+      endMin: startMin + PERIOD_DURATION_MIN
+    };
+  }
+
+  function minutesToTime(totalMinutes) {
+    const h = Math.floor(totalMinutes / 60);
+    const m = totalMinutes % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  }
+
+  // Hour-aligned rows wide enough to contain every period found on the page.
+  function buildTimeline(periods) {
+    const usable = (periods && periods.length > 0)
+      ? periods
+      : DEFAULT_PERIOD_NAMES.map(parsePeriodName);
+
+    const startMin = Math.floor(Math.min(...usable.map(p => p.startMin)) / 60) * 60;
+    const endMin = Math.ceil(Math.max(...usable.map(p => p.endMin)) / 60) * 60;
+
+    const rows = [];
+    for (let m = startMin; m < endMin; m += 60) {
+      rows.push({ startMin: m, endMin: m + 60 });
+    }
+
+    return { startMin, endMin, rows, height: rows.length * SLOT_HEIGHT };
+  }
 
   const ALL_DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
   const DAY_SHORT_LABELS = {
@@ -199,6 +238,7 @@
 
     // Extract Schedule Slots (from wrapperPourListeCoursActuels)
     const rawSlots = [];
+    const foundPeriods = new Map();
     const scheduleWrapper = document.querySelector('.wrapperPourListeCoursActuels');
 
     if (scheduleWrapper) {
@@ -209,9 +249,9 @@
 
         const periodEl = cols[0].querySelector('.inputEmulator');
         if (!periodEl) return;
-        const periodName = periodEl.textContent.trim();
-        const periodMeta = PERIOD_BY_NAME[periodName];
-        if (!periodMeta) return;
+        const period = parsePeriodName(periodEl.textContent);
+        if (!period) return;
+        if (!foundPeriods.has(period.name)) foundPeriods.set(period.name, period);
 
         for (let i = 1; i < cols.length; i++) {
           const col = cols[i];
@@ -256,8 +296,9 @@
 
             rawSlots.push({
               day: dayName,
-              periodIdx: periodMeta.index,
-              periodName: periodMeta.name,
+              periodName: period.name,
+              startMin: period.startMin,
+              endMin: period.endMin,
               sigle,
               groupe,
               room,
@@ -276,19 +317,21 @@
     const sortedSlots = [...rawSlots].sort((a, b) => {
       const dayDiff = ALL_DAYS.indexOf(a.day) - ALL_DAYS.indexOf(b.day);
       if (dayDiff !== 0) return dayDiff;
-      return a.periodIdx - b.periodIdx;
+      return a.startMin - b.startMin;
     });
 
     sortedSlots.forEach(slot => {
       let matched = null;
       for (const b of mergedBlocks) {
+        const lastSlot = b.slots[b.slots.length - 1];
         const sameRoom = b.room === slot.room || !b.room || !slot.room;
         if (
           b.day === slot.day &&
           b.sigle === slot.sigle &&
           b.frequency === slot.frequency &&
           sameRoom &&
-          b.endPeriodIdx === slot.periodIdx - 1
+          slot.startMin >= lastSlot.endMin &&
+          slot.startMin - lastSlot.endMin <= MERGE_GAP_TOLERANCE_MIN
         ) {
           matched = b;
           break;
@@ -296,10 +339,12 @@
       }
 
       if (matched) {
-        matched.endPeriodIdx = slot.periodIdx;
-        matched.endTime = PERIODS[slot.periodIdx].end;
-        matched.slotCount += 1;
         matched.slots.push(slot);
+        // The lunch-gap bridge is never real class time: duration is period
+        // count × 60 min from the block's own start, not the wall-clock span
+        // to the last row's literal boundary.
+        matched.endMin = matched.startMin + matched.slots.length * PERIOD_DURATION_MIN;
+        matched.endTime = minutesToTime(matched.endMin);
         if (matched.type !== slot.type) {
           matched.type = 'Cours / Lab';
         }
@@ -307,19 +352,19 @@
         if (!matched.groupe && slot.groupe) matched.groupe = slot.groupe;
         if (slot.isCellConflict) matched.isConflict = true;
       } else {
+        const endMin = slot.startMin + PERIOD_DURATION_MIN;
         mergedBlocks.push({
-          id: `block-${slot.sigle}-${slot.day}-${slot.periodIdx}-${Math.random().toString(36).substr(2, 5)}`,
+          id: `block-${slot.sigle}-${slot.day}-${slot.startMin}-${Math.random().toString(36).substr(2, 5)}`,
           day: slot.day,
           sigle: slot.sigle,
           groupe: slot.groupe,
           room: slot.room,
           type: slot.type,
           frequency: slot.frequency,
-          startPeriodIdx: slot.periodIdx,
-          endPeriodIdx: slot.periodIdx,
-          startTime: PERIODS[slot.periodIdx].start,
-          endTime: PERIODS[slot.periodIdx].end,
-          slotCount: 1,
+          startMin: slot.startMin,
+          endMin,
+          startTime: minutesToTime(slot.startMin),
+          endTime: minutesToTime(endMin),
           slots: [slot],
           isConflict: slot.isCellConflict
         });
@@ -342,7 +387,7 @@
 
         if (!frequencyClash) continue;
 
-        const overlaps = Math.max(b1.startPeriodIdx, b2.startPeriodIdx) <= Math.min(b1.endPeriodIdx, b2.endPeriodIdx);
+        const overlaps = b1.startMin < b2.endMin && b2.startMin < b1.endMin;
         if (overlaps) {
           b1.isConflict = true;
           b2.isConflict = true;
@@ -397,10 +442,11 @@
       courses,
       blocks: mergedBlocks,
       conflicts,
+      timeline: buildTimeline([...foundPeriods.values()]),
       stats: {
         totalCredits,
         courseCount: Object.keys(courses).length,
-        totalHours: mergedBlocks.reduce((acc, b) => acc + b.slotCount, 0),
+        totalHours: mergedBlocks.reduce((acc, b) => acc + (b.endMin - b.startMin) / 60, 0),
         conflictCount: conflicts.length,
         hasWeekend: hasWeekendClasses
       }
@@ -491,6 +537,7 @@
     }
 
     const activeDays = data.stats.hasWeekend ? ALL_DAYS : ALL_DAYS.slice(0, 5);
+    const timeline = data.timeline || buildTimeline([]);
 
     root.innerHTML = `
       <!-- Top Header & Controls -->
@@ -618,19 +665,19 @@
             <div class="ps-grid-body" style="grid-column: 1 / -1; grid-template-columns: var(--poly-grid-time-w) repeat(${activeDays.length}, 1fr);">
               
               <!-- Leftmost Time Column -->
-              <div class="ps-time-column">
-                ${PERIODS.map(p => `
+              <div class="ps-time-column" style="height:${timeline.height}px;">
+                ${timeline.rows.map(r => `
                   <div class="ps-time-cell">
-                    <span class="ps-time-start">${p.start}</span>
-                    <span class="ps-time-end">${p.end}</span>
+                    <span class="ps-time-start">${minutesToTime(r.startMin)}</span>
+                    <span class="ps-time-end">${minutesToTime(r.endMin)}</span>
                   </div>
                 `).join('')}
               </div>
 
               <!-- Day Columns with background grid lines and event cards inside each day -->
               ${activeDays.map(day => `
-                <div class="ps-day-column" data-day="${day}">
-                  ${PERIODS.map(() => `<div class="ps-slot-bg-row"></div>`).join('')}
+                <div class="ps-day-column" data-day="${day}" style="height:${timeline.height}px;">
+                  ${timeline.rows.map(() => `<div class="ps-slot-bg-row"></div>`).join('')}
                   <div class="ps-day-events" id="ps-events-day-${day}"></div>
                 </div>
               `).join('')}
@@ -715,7 +762,8 @@
   }
 
   function renderGridEventBlocks(activeDays) {
-    const slotHeight = 56;
+    const timeline = STATE.parsedData.timeline || buildTimeline([]);
+    const pxPerMin = SLOT_HEIGHT / 60;
 
     activeDays.forEach(day => {
       const dayContainer = document.getElementById(`ps-events-day-${day}`);
@@ -726,8 +774,8 @@
       if (rawDayBlocks.length === 0) return;
 
       const sorted = [...rawDayBlocks].sort((a, b) => {
-        if (a.startPeriodIdx !== b.startPeriodIdx) return a.startPeriodIdx - b.startPeriodIdx;
-        return b.slotCount - a.slotCount;
+        if (a.startMin !== b.startMin) return a.startMin - b.startMin;
+        return (b.endMin - b.startMin) - (a.endMin - a.startMin);
       });
 
       const clusters = [];
@@ -737,15 +785,15 @@
       sorted.forEach(b => {
         if (currentCluster.length === 0) {
           currentCluster.push(b);
-          clusterEnd = b.endPeriodIdx;
+          clusterEnd = b.endMin;
         } else {
-          if (b.startPeriodIdx <= clusterEnd) {
+          if (b.startMin < clusterEnd) {
             currentCluster.push(b);
-            clusterEnd = Math.max(clusterEnd, b.endPeriodIdx);
+            clusterEnd = Math.max(clusterEnd, b.endMin);
           } else {
             clusters.push(currentCluster);
             currentCluster = [b];
-            clusterEnd = b.endPeriodIdx;
+            clusterEnd = b.endMin;
           }
         }
       });
@@ -757,7 +805,7 @@
           let placed = false;
           for (let t = 0; t < tracks.length; t++) {
             const lastInTrack = tracks[t][tracks[t].length - 1];
-            if (lastInTrack.endPeriodIdx < b.startPeriodIdx) {
+            if (lastInTrack.endMin <= b.startMin) {
               tracks[t].push(b);
               b.colIndex = t;
               placed = true;
@@ -781,8 +829,8 @@
             if (block.frequency === 'B1') isDimmed = true;
           }
 
-          const top = block.startPeriodIdx * slotHeight + 2;
-          const height = block.slotCount * slotHeight - 4;
+          const top = (block.startMin - timeline.startMin) * pxPerMin + 2;
+          const height = (block.endMin - block.startMin) * pxPerMin - 4;
           const color = getCourseColor(block.sigle);
           const bInfo = getBuildingInfo(block.room);
 

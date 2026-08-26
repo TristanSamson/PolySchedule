@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PolySchedule | Horaire Polytechnique Montréal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Transforme l'horaire de cours du dossier étudiant de Polytechnique Montréal en un calendrier visuel interactif, moderne et coloré.",
   "icons": {
     "16": "icons/icon16.png",
