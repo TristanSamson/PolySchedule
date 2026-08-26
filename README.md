@@ -19,11 +19,11 @@ PolySchedule is a browser extension for Google Chrome, Mozilla Firefox, and Chro
 
 ## Installation
 
-Download the latest `polySchedule-v1.0.0.zip` archive from the **Releases** section of this repository.
+Download the latest `polySchedule-v1.0.2.zip` archive from the **Releases** section of this repository.
 
 ### Google Chrome / Brave / Microsoft Edge
 
-1. Extract the downloaded `polySchedule-v1.0.0.zip` file to a folder on your computer.
+1. Extract the downloaded `polySchedule-v1.0.2.zip` file to a folder on your computer.
 2. Open your browser and navigate to `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
 3. Enable **Developer mode** using the toggle in the top-right corner.
 4. Click **Load unpacked** in the top-left corner.
@@ -34,7 +34,7 @@ Download the latest `polySchedule-v1.0.0.zip` archive from the **Releases** sect
 
 1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on...**.
-3. Select the downloaded `polySchedule-v1.0.0.zip` archive (or the `manifest.json` file inside the extracted directory).
+3. Select the downloaded `polySchedule-v1.0.2.zip` archive (or the `manifest.json` file inside the extracted directory).
 4. Navigate to your student schedule on the [Polytechnique Montréal Student Portal](https://dossieretudiant.polymtl.ca/WebEtudiant7/PresentationHorairePersServlet).
 
 ---
